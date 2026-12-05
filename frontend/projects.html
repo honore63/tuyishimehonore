@@ -1,10 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Tuyishime Honore</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
+  <meta name="description" content="Explore web applications and EdTech platforms built by Tuyishime Honore, including RMS Marks Information System, Digital Lesson Plan, and ICT Education Hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.0" />
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' />
   <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
@@ -16,19 +20,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#064e3b">
 </head>
-<body>
+<body data-page="projects">
   <nav class="nav" aria-label="Primary">
-      <div class="nav-brand"><span class="cyan">TUYISHIME</span> <span class="orange">HONORE</span> <span class="white">PROFILE</span></div>
+      <a href="index.html" class="nav-brand"><img src="assets/images/favicon-circle.png" alt="Honore Tuyishime" class="nav-brand-avatar" /><span class="nav-brand-stack"><span class="nav-brand-title">Honore Tuyishime</span><span class="nav-brand-sub">ICT &bull; EDTECH &bull; SOFTWARE</span></span></a>
       <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
       <div class='nav-links'>
         <a href="index.html" data-i18n="nav-home">Home</a>
-        <a href="about.html" data-i18n="nav-about">About</a>
-        <a href="roles.html" data-i18n="nav-roles">Roles</a>
-        <a href="development.html" data-i18n="nav-dev">Development</a>
+        <a href="about.html" data-i18n="nav-about">About Me</a>
+        <a href="roles.html" data-i18n="nav-roles">Experience</a>
         <a href="education.html" data-i18n="nav-edu">Education</a>
+        <a href="development.html" data-i18n="nav-dev">Skills</a>
         <a href="projects.html" data-i18n="nav-proj">Projects</a>
-        <a href="cv.html" data-i18n="nav-cv">CV</a>
-        <a href="ministry.html" data-i18n="nav-min">Ministry</a>
+        <a href="cv.html" data-i18n="nav-cv">Achievements</a>
+        <a href="ministry.html" data-i18n="nav-min">Publications</a>
         <a href="contact.html" data-i18n="nav-contact">Contact</a>
       </div>
       <div class="nav-accessibility">
@@ -52,7 +56,8 @@
             <span class="acc-label" data-i18n="acc-font-type">Font Type</span>
             <select id="font-type-selector" class="font-selector">
               <optgroup label="⭐ Top 10 for Portfolio">
-                <option value="Inter" selected>Inter</option>
+                <option value="Portfolio Default" selected>Portfolio Default (Montserrat &amp; Aptos)</option>
+                <option value="Inter">Inter</option>
                 <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
                 <option value="Poppins">Poppins</option>
                 <option value="Manrope">Manrope</option>
@@ -146,134 +151,325 @@
         Innovative web applications and digital platforms developed to revolutionize educational planning and student engagement.
       </p>
 
-      <div class="card-grid">
-        <div class="card card-blue">
-          <h3 data-i18n="proj-dlp-title">Digital Lesson Plan</h3>
-          <p data-i18n="proj-dlp-desc">A sophisticated lesson-planning web application designed to empower teachers with efficient building, organization, and sharing tools for standards-aligned curricula.</p>
-          <div style="margin-top: 1.5rem;">
-            <a href="https://digital-lesson-plan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" ><i class="fa-solid fa-rocket"></i> <span data-i18n="btn-launch">Launch Application</span></a>
-          </div>
+      <div class="project-toolbar">
+        <div class="project-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="cms-project-search" type="search" class="project-search-input" placeholder="Search projects, technologies, or domains..." aria-label="Search projects" />
         </div>
+        <span id="cms-project-count" class="project-count-pill">Showing all projects</span>
+      </div>
+      <div id="cms-project-filters" class="filter-pills" aria-label="Filter projects by category"></div>
+      <div class="card-grid" id="cms-projects-grid">
+        <article class="card project-card" style="border-top-color: #10b981 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #10b981;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">excelinternationalacademy.ac.rw</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-graduation-cap"></i> EIA Kigali</span><span class="ui-screen-links"><em>Academics</em><em>Admissions</em><em>Campus</em></span></div>
+                <div class="ui-screen-hero"><strong>Cambridge International Education</strong><small>Excel International Academy &bull; Modelling Excellence</small></div>
+                <div class="ui-screen-chips"><span>Primary &amp; Secondary</span><span>Digital Campus</span><span>Admissions</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">Institutional Platform</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3>Excel International Academy (EIA) Official Website</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> excelinternationalacademy.ac.rw</div>
+            <p>Official digital platform for Excel International Academy (EIA) in Kigali, Rwanda — presenting Cambridge International education, admissions, academics, and school life.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">Web Platform</span><span class="tech-tag">Responsive UI</span><span class="tech-tag">EdTech</span></div>
+            <div class="project-card-actions">
+              <a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
 
-        <div class="card card-red">
-          <h3 data-i18n="proj-hub-title">ICT Education Hub</h3>
-          <p data-i18n="proj-hub-desc">An influential YouTube channel dedicated to pedagogical digital transformation. Features expert tutorials and tutorials for seamless technology integration in modern classrooms.</p>
-          <div style="margin-top: 1.5rem;">
-            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" target="_blank" rel="noopener noreferrer" class="btn btn-outline" ><i class="fa-brands fa-youtube"></i> <span data-i18n="btn-explore">Explore Channel</span></a>
+        <article class="card project-card" style="border-top-color: #0ea5e9 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #0ea5e9;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">rexcel-eport-system.vercel.app</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-chart-column"></i> EIA Report MIS</span><span class="ui-screen-pill">Cambridge Grading</span></div>
+                <div class="ui-screen-kpis"><div><small>Reports</small><strong>PDF &amp; Term</strong></div><div><small>Marks</small><strong>Automated</strong></div><div><small>Analytics</small><strong>Class Rank</strong></div></div>
+                <div class="ui-screen-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
           </div>
-        </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">Academic Management</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3>EIA Cambridge Report Card &amp; Academic Management System</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> rexcel-eport-system.vercel.app</div>
+            <p>Cambridge report card and academic management system built for Excel International Academy to streamline student grading, assessment tracking, and institutional reporting.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">Next.js / React</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Academic MIS</span></div>
+            <div class="project-card-actions">
+              <a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
 
-        <div class="card card-green">
-          <h3 data-i18n="proj-marks-title">RMS Marks Information System (RMS MIS)</h3>
-          <p data-i18n="proj-marks-desc">A comprehensive school information platform for Rukara Model School featuring Examination Centre, Digital Library, Continuous Assessment, report cards generation, and performance analytics.</p>
-          <div style="margin-top: 1.5rem;">
-            <a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" ><i class="fa-solid fa-chart-line"></i> <span data-i18n="btn-launch">Launch Application</span></a>
+        <article class="card project-card" style="border-top-color: #6366f1 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #6366f1;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">rukaramodelschool-mms.vercel.app</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-school"></i> RMS MIS Portal</span><span class="ui-screen-pill">Rukara Model School</span></div>
+                <div class="ui-screen-kpis"><div><small>Module 01</small><strong>Exam Centre</strong></div><div><small>Module 02</small><strong>Digital Library</strong></div><div><small>Module 03</small><strong>CAT &amp; Marks</strong></div></div>
+                <div class="ui-screen-chips"><span>Student Transcripts</span><span>Report Cards</span><span>Analytics</span></div>
+              </div>
+            </div>
           </div>
-        </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">Academic Management</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3 data-i18n="proj-marks-title">RMS Marks Information System (RMS MIS)</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> rukaramodelschool-mms.vercel.app</div>
+            <p data-i18n="proj-marks-desc">Comprehensive school portal for Rukara Model School providing access to RMS-MIS, student marks, the Digital Library, Continuous Assessment, and the Examination Centre.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">JavaScript</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Vercel</span></div>
+            <div class="project-card-actions">
+              <a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
 
-        <div class="card card-cyan" style="border-top: 4px solid var(--accent-cyan);">
-          <h3>ICT Integration in Teaching</h3>
-          <p>Practical classroom demonstration showing how I integrate Information and Communication Technology (ICT) tools, digital aids, and learner-centered strategies into everyday teaching.</p>
-          <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-            <a href="https://www.youtube.com/watch?v=jv8X55ZbY-E" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-youtube"></i> Watch Demonstration</a>
+        <article class="card project-card" style="border-top-color: #f97316 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #f97316;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">digitallessonplan.vercel.app</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-wand-magic-sparkles"></i> AI 5Es Planner</span><span class="ui-screen-pill">REB Aligned</span></div>
+                <div class="ui-screen-hero"><strong>1-Click Smart Lesson Generator</strong><small>Automated Rwandan Competency-Based 5Es Plans</small></div>
+                <div class="ui-screen-chips ui-5es"><span>Engage</span><span>Explore</span><span>Explain</span><span>Elaborate</span><span>Evaluate</span></div>
+              </div>
+            </div>
           </div>
-        </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">EdTech &amp; AI Platform</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3 data-i18n="proj-dlp-title">21st Century Lesson Plan Generator</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> digitallessonplan.vercel.app</div>
+            <p data-i18n="proj-dlp-desc">AI-powered lesson planning platform for Rwandan schools that automates REB-standard lesson plans using the 5Es instructional model with one click.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">AI Generation</span><span class="tech-tag">5Es Model</span><span class="tech-tag">REB Curriculum</span></div>
+            <div class="project-card-actions">
+              <a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card" style="border-top-color: #06b6d4 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #06b6d4;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">21cta.nexastack.net</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-chalkboard-user"></i> 21st CTA Workspace</span><span class="ui-screen-pill">Educator Co-Pilot</span></div>
+                <div class="ui-screen-kpis"><div><small>Workflow</small><strong>Lesson Aid</strong></div><div><small>Pedagogy</small><strong>STEM Tools</strong></div><div><small>AI Assist</small><strong>Fast Prep</strong></div></div>
+                <div class="ui-screen-chips"><span>Interactive Prep</span><span>Formative Checks</span><span>21st-Century Skills</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">EdTech &amp; AI Platform</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3>21st Century Teacher Assistance (21st CTA)</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> 21cta.nexastack.net</div>
+            <p>Digital teacher assistance platform empowering educators with 21st-century classroom workflows, instructional tools, and technology-enhanced teaching support.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">Full-Stack Web</span><span class="tech-tag">EdTech</span><span class="tech-tag">AI</span></div>
+            <div class="project-card-actions">
+              <a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card" style="border-top-color: #d97706 !important;">
+          <div class="project-ui-preview" style="--proj-accent: #d97706;">
+            <div class="project-preview-chrome">
+              <span class="chrome-dots"><i></i><i></i><i></i></span>
+              <span class="chrome-url">ptrprogram.vercel.app</span>
+              <span class="chrome-status"><i class="fa-solid fa-signal"></i> Live</span>
+            </div>
+            <div class="project-ui-canvas">
+              <div class="ui-screen-shell">
+                <div class="ui-screen-nav"><span class="ui-screen-brand"><i class="fa-solid fa-users"></i> PTR Alumni Rwanda</span><span class="ui-screen-pill">PTRP Network</span></div>
+                <div class="ui-screen-hero"><strong>Primary Teacher Residency Community</strong><small>Connecting Resident Teachers, Mentors &amp; Model Schools</small></div>
+                <div class="ui-screen-chips"><span>Alumni Directory</span><span>Mentorship</span><span>Cohorts</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top">
+              <span class="project-category-pill">Community &amp; EdTech</span>
+              <span class="featured-badge" style="margin-bottom:0;"><i class="fa-solid fa-star"></i> Featured</span>
+            </div>
+            <h3>PTR Alumni Network (PTRP Rwanda)</h3>
+            <div class="project-domain"><i class="fa-solid fa-globe"></i> ptrprogram.vercel.app</div>
+            <p>Official digital community for the Primary Teacher Residency Program (PTRP) in Rwanda — connecting resident teachers, alumni, mentors, and model schools.</p>
+            <div class="tech-tags"><span class="tech-tag">TypeScript</span><span class="tech-tag">Community Platform</span><span class="tech-tag">Vercel</span><span class="tech-tag">Education</span></div>
+            <div class="project-card-actions">
+              <a href="https://ptrprogram.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card project-card-video-compact" style="border-top-color: #e11d48 !important;">
+          <div class="project-preview-media project-video-thumb project-video-thumb-sm">
+            <img src="https://img.youtube.com/vi/jv8X55ZbY-E/hqdefault.jpg" alt="ICT Education Hub" loading="lazy" />
+            <span class="video-play-chip"><i class="fa-solid fa-play"></i></span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top"><span class="project-category-pill">Educational Media</span></div>
+            <h3 data-i18n="proj-hub-title">ICT Education Hub</h3>
+            <div class="project-domain"><i class="fa-brands fa-youtube"></i> youtube.com/@TuyishimeHonore-qt9hd</div>
+            <p data-i18n="proj-hub-desc">An influential YouTube channel dedicated to pedagogical digital transformation, featuring expert tutorials for seamless technology integration in modern classrooms.</p>
+            <div class="tech-tags"><span class="tech-tag">YouTube</span><span class="tech-tag">EdTech</span><span class="tech-tag">Teacher CPD</span></div>
+            <div class="project-card-actions">
+              <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-youtube"></i> <span data-i18n="btn-explore">Explore Channel</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card project-card-video-compact" style="border-top-color: #06b6d4 !important;">
+          <div class="project-preview-media project-video-thumb project-video-thumb-sm">
+            <img src="https://img.youtube.com/vi/jv8X55ZbY-E/hqdefault.jpg" alt="ICT Integration in Teaching" loading="lazy" />
+            <span class="video-play-chip"><i class="fa-solid fa-play"></i></span>
+          </div>
+          <div class="project-card-body">
+            <div class="project-card-top"><span class="project-category-pill">Educational Media</span></div>
+            <h3>ICT Integration in Teaching</h3>
+            <div class="project-domain"><i class="fa-brands fa-youtube"></i> Classroom Practice Demonstration</div>
+            <p>Practical classroom demonstration showing how I integrate Information and Communication Technology (ICT) tools, digital aids, and learner-centered strategies into everyday teaching.</p>
+            <div class="tech-tags"><span class="tech-tag">5Es Pedagogy</span><span class="tech-tag">STEM</span><span class="tech-tag">ICT Integration</span></div>
+            <div class="project-card-actions">
+              <a href="https://www.youtube.com/watch?v=jv8X55ZbY-E" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-youtube"></i> Watch Demonstration</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid-4">
-        
-        <!-- Col 1: Brand -->
-        <div class="footer-col">
-          <div class="brand-header">
-             <div class="footer-logo-zoom" aria-label="Tuyishime Honore"></div>
-             <div>
-               <h2>Tuyishime Honore</h2>
-               <span class="brand-sub">Educator • Innovator • Leader</span>
-             </div>
+      <div class="footer-top-bar">
+        <div class="brand-header">
+          <div class="footer-logo-zoom" aria-label="Honore Tuyishime"></div>
+          <div>
+            <h2>Honore Tuyishime</h2>
+            <span class="brand-sub">ICT Teacher &amp; IT Manager &bull; Full-Stack Developer &bull; EdTech Innovator</span>
           </div>
-          <p class="brand-desc" data-i18n="footer-brand-desc">Honore is a dedicated developer, teacher, ICT professional, student of Computer Science and Physics Education and Theology, discipleship mentor, and servant of God , who received salvation by God’s grace, not by works. He is passionate about transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19 through evangelism, discipleship, teaching, and Christ-centered service.</p>
+        </div>
+        <div class="footer-top-actions">
+          <a href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" download="Honore curriculum vitae ORG.pdf" class="btn btn-outline"><i class="fa-solid fa-download"></i> Download CV</a>
+          <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Connect</a>
+        </div>
+      </div>
+
+      <div class="footer-grid-4">
+        <div class="footer-col">
+          <h3>About Honore</h3>
+          <p class="brand-desc" data-i18n="footer-brand-desc">Honore Tuyishime is an ICT Teacher &amp; IT Manager at Excel International Academy, full-stack developer, STEM educator, ICT trainer, student of Computer Science and Physics Education and Theology, and servant of God dedicated to transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19.</p>
           <div class="footer-socials-square">
-             <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-             <a href="https://x.com/THonore78575" aria-label="Twitter X" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-             <a href="https://www.youtube.com/@tuyishimehonore9611" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-             <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-             <a href="https://github.com/honore63" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/THonore78575" aria-label="X Twitter" title="X (Twitter)" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/honore63" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" aria-label="ICT YouTube" title="ICT YouTube Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp Channel" title="Ministry WhatsApp Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
 
-        <!-- Col 2: Quick Links -->
         <div class="footer-col">
-          <h3 data-i18n="footer-links">Quick Links</h3>
+          <h3 data-i18n="footer-links">Navigation</h3>
           <ul class="clean-links">
             <li><a href="index.html" data-i18n="nav-home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav-about">About Honore</a></li>
-            <li><a href="education.html" data-i18n="nav-edu">Academic Path</a></li>
-            <li><a href="cv.html" data-i18n="nav-cv">Curriculum Vitae</a></li>
-            <li><a href="ministry.html" data-i18n="nav-min">Christian Ministry</a></li>
-            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
-
-            <li><a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" style="color: #25D366; font-weight: 700; margin-top: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</a></li>
+            <li><a href="about.html" data-i18n="nav-about">About Me</a></li>
+            <li><a href="roles.html" data-i18n="nav-roles">Experience</a></li>
+            <li><a href="education.html" data-i18n="nav-edu">Education</a></li>
+            <li><a href="development.html" data-i18n="nav-dev">Skills &amp; CPD</a></li>
+            <li><a href="cv.html" data-i18n="nav-cv">Achievements &amp; CV</a></li>
+            <li><a href="ministry.html" data-i18n="nav-min">Publications &amp; Ministry</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Professional Experience -->
         <div class="footer-col">
-          <h3 data-i18n="footer-roles">Professional Roles</h3>
+          <h3>Featured Projects</h3>
           <ul class="clean-links">
-            <li><a href="roles.html" data-i18n="nav-roles">STEM Educator</a></li>
-            <li><a href="roles.html">ICT Training Lead</a></li>
-            <li><a href="development.html">Web Development</a></li>
-            <li><a href="ministry.html">Spiritual Ministry</a></li>
-            <li><a href="roles.html">EdTech Consultant</a></li>
+            <li><a href="projects.html">All Projects Showcase</a></li>
+            <li><a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer">Excel International Academy</a></li>
+            <li><a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer">EIA Report System</a></li>
+            <li><a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer">RMS MIS Portal</a></li>
+            <li><a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer">Digital Lesson Plan</a></li>
+            <li><a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer">21st Century Teacher Assist</a></li>
+            <li><a href="https://ptrprogram.vercel.app/" target="_blank" rel="noopener noreferrer">PTR Alumni Network</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Contact -->
         <div class="footer-col">
-          <h3 data-i18n="footer-contact">Get In Touch</h3>
+          <h3 data-i18n="footer-contact">Direct Contact</h3>
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
             <div class="contact-text">
-              <span>Call Me</span>
-              <a href="tel:+250791684429" style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
+              <span>Phone &amp; WhatsApp</span>
+              <a href="tel:+250791684429" data-cms-phone style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
             </div>
           </div>
-          
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="contact-text">
-              <span>Email Me</span>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: #fff; text-decoration: none;"><strong>tuyishimehonore63@gmail.com</strong></a>
+              <span>Email</span>
+              <a href="mailto:tuyishimehonore63@gmail.com" data-cms-email style="color: #fff; text-decoration: none; word-break: break-all;"><strong>tuyishimehonore63@gmail.com</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
             <div class="contact-text">
-              <span>My GitHub</span>
-              <a href="https://github.com/honore63" target="_blank" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
+              <span>GitHub Profile</span>
+              <a href="https://github.com/honore63" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
             <div class="contact-text">
-              <span>My Location</span>
+              <span>Location</span>
               <strong>Nyagatare, Rwanda</strong>
-              <small>Eastern Province</small>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- FAQ Section -->
-      <div class="footer-faq">
-        <h3 data-i18n="footer-faq-title">Frequently Asked Questions</h3>
+      <details class="footer-faq-drawer">
+        <summary>
+          <span data-i18n="footer-faq-title">Frequently Asked Questions (Training, Projects, Consultations &amp; Ministry)</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </summary>
         <div class="faq-grid">
           <div class="faq-item">
             <h4 data-i18n="faq-q1">How can I contact Honore for ICT training?</h4>
@@ -285,17 +481,20 @@
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q3">Is Honore available for professional consultations?</h4>
-            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel.</p>
+            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>.</p>
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q4">Where can I watch Honore's preaching and homiletics lessons?</h4>
-            <p data-i18n="faq-a4">You can reach out to Honore and watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank">YouTube link</a>.</p>
+            <p data-i18n="faq-a4">You can watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank" rel="noopener noreferrer">YouTube link</a>.</p>
           </div>
         </div>
-      </div>
+      </details>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Tuyishime Honore. All rights reserved. | Transforming Education &amp; Lives in Rwanda</p>
+        <p id="cms-footer-copyright">&copy; 2026 Honore Tuyishime. All rights reserved. | Transforming Education &amp; Lives in Rwanda &bull; <a href="admin.html" style="color: #6ee7b7; text-decoration: underline;">Admin Portal</a></p>
+        <button type="button" class="footer-back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          <i class="fa-solid fa-arrow-up"></i> Back to Top
+        </button>
       </div>
     </div>
   </footer>
@@ -308,7 +507,7 @@
           <img class="ai-avatar" src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore" />
           <div>
             <div class="ai-name">Honore</div>
-            <div class="ai-status">Live chart</div>
+            <div class="ai-status">Online · AI Assistant</div>
           </div>
         </div>
         <button id="ai-close" class="ai-close" type="button" aria-label="Close">&times;</button>
@@ -344,11 +543,7 @@
 
   <!-- PDF.js for AI Document Analysis -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- Supabase CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Supabase Client Initialization -->
-  <script src="../database/supabaseClient.js"></script>
-  <script src="assets/js/script.js?v=1.1"></script>
+  <script src="assets/js/script.js?v=2.0"></script>
   <!-- Reusable Modal for Document Previews -->
   <div id='cv-modal' class='modal' role='dialog' aria-modal='true' aria-labelledby='modal-title' style='display: none;'>
     <div class='modal-content'>

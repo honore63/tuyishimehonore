@@ -1,11 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Professional Roles | Tuyishime Honore</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Professional teaching, ICT training, and educational leadership roles of Tuyishime Honore in Rwanda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.0" />
   <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' />
   <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
@@ -17,19 +20,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#064e3b">
 </head>
-<body>
+<body data-page="roles">
   <nav class="nav" aria-label="Primary">
-      <div class="nav-brand"><span class="cyan">TUYISHIME</span> <span class="orange">HONORE</span> <span class="white">PROFILE</span></div>
+      <a href="index.html" class="nav-brand"><img src="assets/images/favicon-circle.png" alt="Honore Tuyishime" class="nav-brand-avatar" /><span class="nav-brand-stack"><span class="nav-brand-title">Honore Tuyishime</span><span class="nav-brand-sub">ICT &bull; EDTECH &bull; SOFTWARE</span></span></a>
       <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
       <div class='nav-links'>
         <a href="index.html" data-i18n="nav-home">Home</a>
-        <a href="about.html" data-i18n="nav-about">About</a>
-        <a href="roles.html" data-i18n="nav-roles">Roles</a>
-        <a href="development.html" data-i18n="nav-dev">Development</a>
+        <a href="about.html" data-i18n="nav-about">About Me</a>
+        <a href="roles.html" data-i18n="nav-roles">Experience</a>
         <a href="education.html" data-i18n="nav-edu">Education</a>
+        <a href="development.html" data-i18n="nav-dev">Skills</a>
         <a href="projects.html" data-i18n="nav-proj">Projects</a>
-        <a href="cv.html" data-i18n="nav-cv">CV</a>
-        <a href="ministry.html" data-i18n="nav-min">Ministry</a>
+        <a href="cv.html" data-i18n="nav-cv">Achievements</a>
+        <a href="ministry.html" data-i18n="nav-min">Publications</a>
         <a href="contact.html" data-i18n="nav-contact">Contact</a>
       </div>
       <div class="nav-accessibility">
@@ -53,7 +56,8 @@
             <span class="acc-label" data-i18n="acc-font-type">Font Type</span>
             <select id="font-type-selector" class="font-selector">
               <optgroup label="⭐ Top 10 for Portfolio">
-                <option value="Inter" selected>Inter</option>
+                <option value="Portfolio Default" selected>Portfolio Default (Montserrat &amp; Aptos)</option>
+                <option value="Inter">Inter</option>
                 <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
                 <option value="Poppins">Poppins</option>
                 <option value="Manrope">Manrope</option>
@@ -149,31 +153,50 @@
       <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 4rem;">
         <div class="card" style="border-top: 3px solid var(--green-medium);">
           <h4 style="color: var(--green-dark);"><i class="fa-solid fa-bullseye"></i> Strategic Instruction</h4>
-          <p style="font-size: 0.9rem; color: #555;">Advanced delivery of STEM curricula with a focus on deep conceptual understanding and practical application.</p>
+          <p style="font-size: 0.9rem; color: #cbd5e1;">Advanced delivery of STEM curricula with a focus on deep conceptual understanding and practical application.</p>
         </div>
         <div class="card" style="border-top: 3px solid var(--accent-orange);">
           <h4 style="color: var(--green-dark);"><i class="fa-solid fa-gears"></i> Digital Transformation</h4>
-          <p style="font-size: 0.9rem; color: #555;">Pioneer in ICT integration, training 100+ educators to use modern cloud tools and interactive learning platforms.</p>
+          <p style="font-size: 0.9rem; color: #cbd5e1;">Pioneer in ICT integration, training 100+ educators to use modern cloud tools and interactive learning platforms.</p>
         </div>
         <div class="card" style="border-top: 3px solid var(--accent-blue);">
           <h4 style="color: var(--green-dark);"><i class="fa-solid fa-users-rectangle"></i> Leadership & CPD</h4>
-          <p style="font-size: 0.9rem; color: #555;">Facilitating Continuous Professional Development (CPD) to foster a culture of excellence and reflective practice.</p>
+          <p style="font-size: 0.9rem; color: #cbd5e1;">Facilitating Continuous Professional Development (CPD) to foster a culture of excellence and reflective practice.</p>
         </div>
       </div>
 
-      <div class="role-list">
+      <div class="role-list" id="cms-roles-list">
+        <div class="role-item card" style="margin-bottom: 2.5rem; border-left: 6px solid var(--green-medium);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="color: var(--green-dark); margin: 0;">ICT Teacher &amp; IT Manager</h3>
+              <p style="color: var(--green-medium); font-weight: 700; margin: 0.2rem 0;">Excel International Academy (EIA)</p>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.22); color: #a7f3d0; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem; border: 1px solid rgba(110,231,183,0.35);">October 2026 &ndash; PRESENT</span>
+          </div>
+          <p style="margin: 1.5rem 0 1rem; line-height: 1.65; color: #e2e8f0;">
+            Leading school-wide ICT instruction, IT infrastructure administration, systems reliability, and educational technology transformation.
+          </p>
+          <ul style="list-style: none; padding-left: 0.5rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
+            <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-medium);"></i> Teaching Information and Communication Technology (ICT) with practical, 21st-century project-based instruction.</li>
+            <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-medium);"></i> Managing and maintaining the school's IT infrastructure, networks, and computer lab systems.</li>
+            <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-medium);"></i> Supporting teachers and administrative staff in daily technology integration and instructional design.</li>
+            <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-medium);"></i> Managing ICT equipment, systems, and institutional digital learning resources.</li>
+            <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-medium);"></i> Supporting digital transformation initiatives, technical troubleshooting, and custom digital school solutions.</li>
+          </ul>
+        </div>
         <div class="role-item card" style="margin-bottom: 2.5rem; border-left: 6px solid var(--green-dark);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
             <div>
               <h3 style="color: var(--green-dark); margin: 0;">STEM Educator & Pedagogical Lead</h3>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0.2rem 0;">Rukara Model School of Sciences and Mathematics</p>
             </div>
-            <span style="background: var(--green-light); color: var(--green-dark); padding: 0.4rem 1rem; border-radius: 0; font-weight: 700; font-size: 0.85rem;">Sept 2024 - PRESENT</span>
+            <span style="background: rgba(16, 185, 129, 0.18); color: #a7f3d0; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(110, 231, 183, 0.28);">Sept 2024 &ndash; October 2026</span>
           </div>
-          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #444;">
+          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #e2e8f0;">
             As a lead educator at Rwanda's premier science school, I am responsible for orchestrating High-Performance STEM environments.
           </p>
-          <ul style="list-style: none; padding-left: 0.5rem; color: #555; font-size: 0.95rem; line-height: 1.8;">
+          <ul style="list-style: none; padding-left: 0.5rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-dark);"></i> Orchestrating 5Es Model lesson delivery for 200+ elite science students.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-dark);"></i> Managing the school's Digital Science Lab and ICT infrastructure.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: var(--green-dark);"></i> Implementing Blended Learning initiatives via Google Classroom.</li>
@@ -183,15 +206,15 @@
         <div class="role-item card" style="margin-bottom: 2.5rem; border-left: 6px solid var(--accent-orange);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <h3 style="color: #431407; margin: 0;">Senior ICT Trainer & Facilitator</h3>
+              <h3 style="color: #ffffff; margin: 0;">Senior ICT Trainer & Facilitator</h3>
               <p style="color: #FF6B35; font-weight: 700; margin: 0.2rem 0;">PISQUARE (Partnership in ICT, facilitated by Edify)</p>
             </div>
-            <span style="background: #fff1f2; color: #be123c; padding: 0.4rem 1rem; border-radius: 0; font-weight: 700; font-size: 0.85rem;">Nov 2023 - PRESENT</span>
+            <span style="background: rgba(244, 63, 94, 0.2); color: #fda4af; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(251, 113, 133, 0.3);">Nov 2023 - PRESENT</span>
           </div>
-          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #444;">
+          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #e2e8f0;">
             Mission-critical role focused on bridging the digital divide. I lead the capacity-building efforts for over 100+ primary school teachers.
           </p>
-          <ul style="list-style: none; padding-left: 0.5rem; color: #555; font-size: 0.95rem; line-height: 1.8;">
+          <ul style="list-style: none; padding-left: 0.5rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #FF6B35;"></i> Training 100+ primary school teachers in digital literacy and online pedagogy.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #FF6B35;"></i> Leading ICT implementation across private primary schools with Edify support.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #FF6B35;"></i> Facilitating teacher capacity building in modern educational technology tools.</li>
@@ -201,15 +224,15 @@
         <div class="role-item card" style="margin-bottom: 2.5rem; border-left: 6px solid var(--accent-blue);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <h3 style="color: #1e3a8a; margin: 0;">Resident Teacher</h3>
+              <h3 style="color: #ffffff; margin: 0;">Resident Teacher</h3>
               <p style="color: #3b82f6; font-weight: 700; margin: 0.2rem 0;">GS Gacurabwenge (PTRP Residency Pilot)</p>
             </div>
-            <span style="background: #eff6ff; color: #1e40af; padding: 0.4rem 1rem; border-radius: 0; font-weight: 700; font-size: 0.85rem;">2023 - 2024 (One Year)</span>
+            <span style="background: rgba(14, 165, 233, 0.2); color: #7dd3fc; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(56, 189, 248, 0.3);">2023 - 2024 (One Year)</span>
           </div>
-          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #444;">
+          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #e2e8f0;">
             Participated in the prestigious Primary Teaching Residency Program (PTRP) pilot, focusing on high-impact pedagogical methodologies.
           </p>
-          <ul style="list-style: none; padding-left: 0.5rem; color: #555; font-size: 0.95rem; line-height: 1.8;">
+          <ul style="list-style: none; padding-left: 0.5rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #3b82f6;"></i> Delivered standard curriculum for Mathematics and Science & Technology.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #3b82f6;"></i> Managed language instruction, sports, and social studies in the residency program.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #3b82f6;"></i> Implemented innovative pedagogical methods in a primary school setting.</li>
@@ -219,15 +242,15 @@
         <div class="role-item card" style="margin-bottom: 2.5rem; border-left: 6px solid #64748b;">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <h3 style="color: #334155; margin: 0;">Teaching Intern</h3>
+              <h3 style="color: #ffffff; margin: 0;">Teaching Intern</h3>
               <p style="color: #64748b; font-weight: 700; margin: 0.2rem 0;">GS Kagitumba</p>
             </div>
-            <span style="background: #f1f5f9; color: #475569; padding: 0.4rem 1rem; border-radius: 0; font-weight: 700; font-size: 0.85rem;">Oct - Dec 2022</span>
+            <span style="background: rgba(148, 163, 184, 0.2); color: #cbd5e1; padding: 0.4rem 1rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(148, 163, 184, 0.3);">Oct - Dec 2022</span>
           </div>
-          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #444;">
+          <p style="margin: 1.5rem 0 1rem; line-height: 1.6; color: #e2e8f0;">
             Foundational experience in classroom environments, focusing on STEM subjects and assessment delivery.
           </p>
-          <ul style="list-style: none; padding-left: 0.5rem; color: #555; font-size: 0.95rem; line-height: 1.8;">
+          <ul style="list-style: none; padding-left: 0.5rem; color: #cbd5e1; font-size: 0.95rem; line-height: 1.8;">
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #64748b;"></i> Supported classroom teaching and STEM assessment delivery.</li>
             <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check-double" style="color: #64748b;"></i> Assisted in lesson plan preparation and classroom management.</li>
           </ul>
@@ -239,39 +262,39 @@
           </h3>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
             
-            <div class="card" style="background: white; border: 1px solid #f1f5f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-              <h4 style="color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Br. BIZIYAREMYE Ferdinand</h4>
+            <div class="card" style="padding: 1.5rem; border-radius: 16px;">
+              <h4 style="color: #ffffff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Br. BIZIYAREMYE Ferdinand</h4>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0 0 0.5rem; font-size: 0.9rem;">Coordinator of PTRP</p>
-              <p style="color: #475569; margin: 0 0 1.2rem; font-size: 0.9rem;">TTC De La Salle Byumba</p>
-              <a href="tel:+250789139618" style="color: #334155; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #64748b;"></i> +250 789 139 618</a>
+              <p style="color: #cbd5e1; margin: 0 0 1.2rem; font-size: 0.9rem;">TTC De La Salle Byumba</p>
+              <a href="tel:+250789139618" style="color: #6ee7b7; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #6ee7b7;"></i> +250 789 139 618</a>
             </div>
 
-            <div class="card" style="background: white; border: 1px solid #f1f5f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-              <h4 style="color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Dr. Barnabas Muyengwa</h4>
+            <div class="card" style="padding: 1.5rem; border-radius: 16px;">
+              <h4 style="color: #ffffff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Dr. Barnabas Muyengwa</h4>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0 0 0.5rem; font-size: 0.9rem;">Principal</p>
-              <p style="color: #475569; margin: 0 0 1.2rem; font-size: 0.9rem;">Rukara Model School of Sciences & Maths</p>
-              <a href="tel:+250792045452" style="color: #334155; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #64748b;"></i> +250 792 045 452</a>
+              <p style="color: #cbd5e1; margin: 0 0 1.2rem; font-size: 0.9rem;">Rukara Model School of Sciences & Maths</p>
+              <a href="tel:+250792045452" style="color: #6ee7b7; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #6ee7b7;"></i> +250 792 045 452</a>
             </div>
 
-            <div class="card" style="background: white; border: 1px solid #f1f5f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-              <h4 style="color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Erick Iyamuremyi</h4>
+            <div class="card" style="padding: 1.5rem; border-radius: 16px;">
+              <h4 style="color: #ffffff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">Erick Iyamuremyi</h4>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0 0 0.5rem; font-size: 0.9rem;">Head of PISQUARE & DOS</p>
-              <p style="color: #475569; margin: 0 0 1.2rem; font-size: 0.9rem;">Rukara Model School</p>
-              <a href="tel:+250788244491" style="color: #334155; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #64748b;"></i> +250 788 244 491</a>
+              <p style="color: #cbd5e1; margin: 0 0 1.2rem; font-size: 0.9rem;">Rukara Model School</p>
+              <a href="tel:+250788244491" style="color: #6ee7b7; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #6ee7b7;"></i> +250 788 244 491</a>
             </div>
 
-            <div class="card" style="background: white; border: 1px solid #f1f5f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-              <h4 style="color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">MURWANYI Isaie</h4>
+            <div class="card" style="padding: 1.5rem; border-radius: 16px;">
+              <h4 style="color: #ffffff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">MURWANYI Isaie</h4>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0 0 0.5rem; font-size: 0.9rem;">Principal</p>
-              <p style="color: #475569; margin: 0 0 1.2rem; font-size: 0.9rem;">TTC Matimba</p>
-              <a href="tel:+250785368119" style="color: #334155; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #64748b;"></i> +250 785 368 119</a>
+              <p style="color: #cbd5e1; margin: 0 0 1.2rem; font-size: 0.9rem;">TTC Matimba</p>
+              <a href="tel:+250785368119" style="color: #6ee7b7; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #6ee7b7;"></i> +250 785 368 119</a>
             </div>
 
-            <div class="card" style="background: white; border: 1px solid #f1f5f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
-              <h4 style="color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">MANIRIHO Eldad Willy</h4>
+            <div class="card" style="padding: 1.5rem; border-radius: 16px;">
+              <h4 style="color: #ffffff; margin-top: 0; margin-bottom: 0.5rem; font-size: 1.05rem;">MANIRIHO Eldad Willy</h4>
               <p style="color: var(--green-medium); font-weight: 700; margin: 0 0 0.5rem; font-size: 0.9rem;">Director of Studies</p>
-              <p style="color: #475569; margin: 0 0 1.2rem; font-size: 0.9rem;">GS Kagitumba</p>
-              <a href="tel:+250782463210" style="color: #334155; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #64748b;"></i> +250 782 463 210</a>
+              <p style="color: #cbd5e1; margin: 0 0 1.2rem; font-size: 0.9rem;">GS Kagitumba</p>
+              <a href="tel:+250782463210" style="color: #6ee7b7; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-phone" style="color: #6ee7b7;"></i> +250 782 463 210</a>
             </div>
 
           </div>
@@ -282,96 +305,97 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid-4">
-        
-        <!-- Col 1: Brand -->
-        <div class="footer-col">
-          <div class="brand-header">
-             <div class="footer-logo-zoom" aria-label="Tuyishime Honore"></div>
-             <div>
-               <h2>Tuyishime Honore</h2>
-               <span class="brand-sub">Educator • Innovator • Leader</span>
-             </div>
+      <div class="footer-top-bar">
+        <div class="brand-header">
+          <div class="footer-logo-zoom" aria-label="Honore Tuyishime"></div>
+          <div>
+            <h2>Honore Tuyishime</h2>
+            <span class="brand-sub">ICT Teacher &amp; IT Manager &bull; Full-Stack Developer &bull; EdTech Innovator</span>
           </div>
-          <p class="brand-desc" data-i18n="footer-brand-desc">Honore is a dedicated developer, teacher, ICT professional, student of Computer Science and Physics Education and Theology, discipleship mentor, and servant of God , who received salvation by God’s grace, not by works. He is passionate about transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19 through evangelism, discipleship, teaching, and Christ-centered service.</p>
+        </div>
+        <div class="footer-top-actions">
+          <a href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" download="Honore curriculum vitae ORG.pdf" class="btn btn-outline"><i class="fa-solid fa-download"></i> Download CV</a>
+          <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Connect</a>
+        </div>
+      </div>
+
+      <div class="footer-grid-4">
+        <div class="footer-col">
+          <h3>About Honore</h3>
+          <p class="brand-desc" data-i18n="footer-brand-desc">Honore Tuyishime is an ICT Teacher &amp; IT Manager at Excel International Academy, full-stack developer, STEM educator, ICT trainer, student of Computer Science and Physics Education and Theology, and servant of God dedicated to transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19.</p>
           <div class="footer-socials-square">
-             <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-             <a href="https://x.com/THonore78575" aria-label="Twitter X" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-             <a href="https://www.youtube.com/@tuyishimehonore9611" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-             <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-             <a href="https://github.com/honore63" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/THonore78575" aria-label="X Twitter" title="X (Twitter)" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/honore63" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" aria-label="ICT YouTube" title="ICT YouTube Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp Channel" title="Ministry WhatsApp Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
 
-        <!-- Col 2: Quick Links -->
         <div class="footer-col">
-          <h3 data-i18n="footer-links">Quick Links</h3>
+          <h3 data-i18n="footer-links">Navigation</h3>
           <ul class="clean-links">
             <li><a href="index.html" data-i18n="nav-home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav-about">About Honore</a></li>
-            <li><a href="education.html" data-i18n="nav-edu">Academic Path</a></li>
-            <li><a href="cv.html" data-i18n="nav-cv">Curriculum Vitae</a></li>
-            <li><a href="ministry.html" data-i18n="nav-min">Christian Ministry</a></li>
-            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
-
-            <li><a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" style="color: #25D366; font-weight: 700; margin-top: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</a></li>
+            <li><a href="about.html" data-i18n="nav-about">About Me</a></li>
+            <li><a href="roles.html" data-i18n="nav-roles">Experience</a></li>
+            <li><a href="education.html" data-i18n="nav-edu">Education</a></li>
+            <li><a href="development.html" data-i18n="nav-dev">Skills &amp; CPD</a></li>
+            <li><a href="cv.html" data-i18n="nav-cv">Achievements &amp; CV</a></li>
+            <li><a href="ministry.html" data-i18n="nav-min">Publications &amp; Ministry</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Professional Experience -->
         <div class="footer-col">
-          <h3 data-i18n="footer-roles">Professional Roles</h3>
+          <h3>Featured Projects</h3>
           <ul class="clean-links">
-            <li><a href="roles.html" data-i18n="nav-roles">STEM Educator</a></li>
-            <li><a href="roles.html">ICT Training Lead</a></li>
-            <li><a href="development.html">Web Development</a></li>
-            <li><a href="ministry.html">Spiritual Ministry</a></li>
-            <li><a href="roles.html">EdTech Consultant</a></li>
+            <li><a href="projects.html">All Projects Showcase</a></li>
+            <li><a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer">Excel International Academy</a></li>
+            <li><a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer">EIA Report System</a></li>
+            <li><a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer">RMS MIS Portal</a></li>
+            <li><a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer">Digital Lesson Plan</a></li>
+            <li><a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer">21st Century Teacher Assist</a></li>
+            <li><a href="https://ptrprogram.vercel.app/" target="_blank" rel="noopener noreferrer">PTR Alumni Network</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Contact -->
         <div class="footer-col">
-          <h3 data-i18n="footer-contact">Get In Touch</h3>
+          <h3 data-i18n="footer-contact">Direct Contact</h3>
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
             <div class="contact-text">
-              <span>Call Me</span>
-              <a href="tel:+250791684429" style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
+              <span>Phone &amp; WhatsApp</span>
+              <a href="tel:+250791684429" data-cms-phone style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
             </div>
           </div>
-          
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="contact-text">
-              <span>Email Me</span>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: #fff; text-decoration: none;"><strong>tuyishimehonore63@gmail.com</strong></a>
+              <span>Email</span>
+              <a href="mailto:tuyishimehonore63@gmail.com" data-cms-email style="color: #fff; text-decoration: none; word-break: break-all;"><strong>tuyishimehonore63@gmail.com</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
             <div class="contact-text">
-              <span>My GitHub</span>
-              <a href="https://github.com/honore63" target="_blank" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
+              <span>GitHub Profile</span>
+              <a href="https://github.com/honore63" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
             <div class="contact-text">
-              <span>My Location</span>
+              <span>Location</span>
               <strong>Nyagatare, Rwanda</strong>
-              <small>Eastern Province</small>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- FAQ Section -->
-      <div class="footer-faq">
-        <h3 data-i18n="footer-faq-title">Frequently Asked Questions</h3>
+      <details class="footer-faq-drawer">
+        <summary>
+          <span data-i18n="footer-faq-title">Frequently Asked Questions (Training, Projects, Consultations &amp; Ministry)</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </summary>
         <div class="faq-grid">
           <div class="faq-item">
             <h4 data-i18n="faq-q1">How can I contact Honore for ICT training?</h4>
@@ -383,17 +407,20 @@
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q3">Is Honore available for professional consultations?</h4>
-            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel.</p>
+            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>.</p>
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q4">Where can I watch Honore's preaching and homiletics lessons?</h4>
-            <p data-i18n="faq-a4">You can reach out to Honore and watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank">YouTube link</a>.</p>
+            <p data-i18n="faq-a4">You can watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank" rel="noopener noreferrer">YouTube link</a>.</p>
           </div>
         </div>
-      </div>
+      </details>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Tuyishime Honore. All rights reserved. | Transforming Education &amp; Lives in Rwanda</p>
+        <p id="cms-footer-copyright">&copy; 2026 Honore Tuyishime. All rights reserved. | Transforming Education &amp; Lives in Rwanda &bull; <a href="admin.html" style="color: #6ee7b7; text-decoration: underline;">Admin Portal</a></p>
+        <button type="button" class="footer-back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          <i class="fa-solid fa-arrow-up"></i> Back to Top
+        </button>
       </div>
     </div>
   </footer>
@@ -406,7 +433,7 @@
           <img class="ai-avatar" src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore" />
           <div>
             <div class="ai-name">Honore</div>
-            <div class="ai-status">Live chart</div>
+            <div class="ai-status">Online · AI Assistant</div>
           </div>
         </div>
         <button id="ai-close" class="ai-close">&times;</button>
@@ -436,9 +463,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../database/supabaseClient.js"></script>
-  <script src="assets/js/script.js?v=1.1"></script>
+  <script src="assets/js/script.js?v=2.0"></script>
   <!-- Reusable Modal for Document Previews -->
   <div id='cv-modal' class='modal' role='dialog' aria-modal='true' aria-labelledby='modal-title' style='display: none;'>
     <div class='modal-content'>

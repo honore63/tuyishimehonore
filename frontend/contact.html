@@ -1,206 +1,254 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact | Tuyishime Honore</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' />
+  <title>Contact | Honore Tuyishime</title>
+  <meta name="description" content="Connect with Honore Tuyishime for ICT education, IT management, full-stack software development, educational technology projects, and partnerships." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png" />
-
-  <link rel="manifest" href="manifest.json">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#064e3b" />
 </head>
-<body>
+<body data-page="contact">
   <nav class="nav" aria-label="Primary">
-      <div class="nav-brand"><span class="cyan">TUYISHIME</span> <span class="orange">HONORE</span> <span class="white">PROFILE</span></div>
-      <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
-      <div class='nav-links'>
-        <a href="index.html" data-i18n="nav-home">Home</a>
-        <a href="about.html" data-i18n="nav-about">About</a>
-        <a href="roles.html" data-i18n="nav-roles">Roles</a>
-        <a href="development.html" data-i18n="nav-dev">Development</a>
-        <a href="education.html" data-i18n="nav-edu">Education</a>
-        <a href="projects.html" data-i18n="nav-proj">Projects</a>
-        <a href="cv.html" data-i18n="nav-cv">CV</a>
-        <a href="ministry.html" data-i18n="nav-min">Ministry</a>
-        <a href="contact.html" data-i18n="nav-contact" class="active">Contact</a>
-      </div>
-      <div class="nav-accessibility">
-        <button id="acc-btn" class="acc-btn" title="Accessibility Settings" aria-label="Accessibility Settings">
-          <i class="fa-solid fa-universal-access"></i>
-        </button>
-        <div id="acc-dropdown" class="acc-dropdown">
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-language">Language / Langue</span>
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="en">
-                <img src="https://flagcdn.com/h20/gb.png" alt="English" style="width: 18px;"> EN
-              </button>
-              <button class="lang-btn" data-lang="fr">
-                <img src="https://flagcdn.com/h20/fr.png" alt="Français" style="width: 18px;"> FR
-              </button>
-            </div>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/favicon-circle.png" alt="Honore Tuyishime" class="nav-brand-avatar" />
+      <span class="nav-brand-stack">
+        <span class="nav-brand-title">Honore Tuyishime</span>
+        <span class="nav-brand-sub">ICT &bull; EDTECH &bull; SOFTWARE</span>
+      </span>
+    </a>
+    <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav-home">Home</a>
+      <a href="about.html" data-i18n="nav-about">About Me</a>
+      <a href="roles.html" data-i18n="nav-roles">Experience</a>
+      <a href="education.html" data-i18n="nav-edu">Education</a>
+      <a href="development.html" data-i18n="nav-dev">Skills</a>
+      <a href="projects.html" data-i18n="nav-proj">Projects</a>
+      <a href="cv.html" data-i18n="nav-cv">Achievements</a>
+      <a href="ministry.html" data-i18n="nav-min">Publications</a>
+      <a href="contact.html" data-i18n="nav-contact">Contact</a>
+    </div>
+    <div class="nav-accessibility">
+      <button id="acc-btn" class="acc-btn" title="Accessibility Settings" aria-label="Accessibility Settings">
+        <i class="fa-solid fa-universal-access"></i>
+      </button>
+      <div id="acc-dropdown" class="acc-dropdown">
+        <div class="acc-section">
+          <span class="acc-label" data-i18n="acc-language">Language / Langue</span>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en"><img src="https://flagcdn.com/h20/gb.png" alt="English" style="width:18px;" /> EN</button>
+            <button class="lang-btn" data-lang="fr"><img src="https://flagcdn.com/h20/fr.png" alt="Français" style="width:18px;" /> FR</button>
           </div>
-          
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-font-type">Font Type</span>
-            <select id="font-type-selector" class="font-selector">
-              <optgroup label="⭐ Top 10 for Portfolio">
-                <option value="Inter" selected>Inter</option>
-                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                <option value="Poppins">Poppins</option>
-                <option value="Manrope">Manrope</option>
-                <option value="Outfit">Outfit</option>
-                <option value="DM Sans">DM Sans</option>
-                <option value="Urbanist">Urbanist</option>
-                <option value="Montserrat">Montserrat</option>
-                <option value="Sora">Sora</option>
-                <option value="Lexend">Lexend</option>
-              </optgroup>
-              <optgroup label="Sans-Serif">
-                <option value="Roboto">Roboto</option>
-                <option value="Open Sans">Open Sans</option>
-                <option value="Lato">Lato</option>
-                <option value="Nunito">Nunito</option>
-                <option value="Work Sans">Work Sans</option>
-                <option value="Rubik">Rubik</option>
-                <option value="Mulish">Mulish</option>
-                <option value="Figtree">Figtree</option>
-                <option value="Raleway">Raleway</option>
-                <option value="Cabin">Cabin</option>
-                <option value="Quicksand">Quicksand</option>
-                <option value="Noto Sans">Noto Sans</option>
-                <option value="Assistant">Assistant</option>
-                <option value="Karla">Karla</option>
-                <option value="Public Sans">Public Sans</option>
-              </optgroup>
-              <optgroup label="Serif Fonts">
-                <option value="Merriweather">Merriweather</option>
-                <option value="Playfair Display">Playfair Display</option>
-                <option value="Lora">Lora</option>
-                <option value="Cormorant Garamond">Cormorant Garamond</option>
-                <option value="Libre Baskerville">Libre Baskerville</option>
-                <option value="Crimson Text">Crimson Text</option>
-                <option value="EB Garamond">EB Garamond</option>
-                <option value="Bitter">Bitter</option>
-                <option value="Spectral">Spectral</option>
-                <option value="Source Serif Pro">Source Serif Pro</option>
-              </optgroup>
-              <optgroup label="Monospace Fonts">
-                <option value="JetBrains Mono">JetBrains Mono</option>
-                <option value="Fira Code">Fira Code</option>
-                <option value="Source Code Pro">Source Code Pro</option>
-                <option value="IBM Plex Mono">IBM Plex Mono</option>
-                <option value="Space Mono">Space Mono</option>
-                <option value="Roboto Mono">Roboto Mono</option>
-                <option value="Inconsolata">Inconsolata</option>
-                <option value="Cousine">Cousine</option>
-                <option value="Ubuntu Mono">Ubuntu Mono</option>
-                <option value="Anonymous Pro">Anonymous Pro</option>
-              </optgroup>
-              <optgroup label="Display & Creative">
-                <option value="Bebas Neue">Bebas Neue</option>
-                <option value="Oswald">Oswald</option>
-                <option value="Anton">Anton</option>
-                <option value="Archivo Black">Archivo Black</option>
-                <option value="Barlow Condensed">Barlow Condensed</option>
-              </optgroup>
-            </select>
-          </div>
-
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-font-size">Font Size</span>
-            <div class="font-controls">
-              <button id="font-minus" class="font-size-btn" title="Decrease font size">-</button>
-              <span id="font-display" class="font-display">100%</span>
-              <button id="font-plus" class="font-size-btn" title="Increase font size">+</button>
-            </div>
-          </div>
-
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-reader">Screen Reader</span>
-            <label class="acc-toggle-container">
-              <div class="switch">
-                <input type="checkbox" id="screen-reader-toggle">
-                <span class="slider"></span>
-              </div>
-              <span data-i18n="acc-enable-tts">Enable Text-to-Speech</span>
-            </label>
+        </div>
+        <div class="acc-section">
+          <span class="acc-label" data-i18n="acc-font-size">Font Size</span>
+          <div class="font-controls">
+            <button id="font-minus" class="font-size-btn" title="Decrease font size">-</button>
+            <span id="font-display" class="font-display">100%</span>
+            <button id="font-plus" class="font-size-btn" title="Increase font size">+</button>
           </div>
         </div>
       </div>
-    </nav><header class="compact">
+    </div>
+  </nav>
 
-  </header>
+  <header class="compact"></header>
 
   <main class="container" role="main">
-    <section class="section" aria-labelledby="contact-title" style="margin-top: 2rem;">
-      <h2 id="contact-title" class="section-title" style="text-align: center;"><i class="fa-solid fa-paper-plane"></i> Get in Touch</h2>
-      <p class="section-subtitle" style="text-align: center;">
-        I’d love to connect for collaboration, speaking, or projects—feel free to reach out using your preferred method.
+    <!-- CONTACT HERO -->
+    <section class="contact-hero card" aria-labelledby="contact-hero-title">
+      <div class="contact-hero-badge"><i class="fa-solid fa-sparkles"></i> Direct Professional Communication</div>
+      <h1 id="contact-hero-title">Let&apos;s Connect &amp; Create Something Meaningful.</h1>
+      <p id="contact-hero-sub" class="contact-hero-sub">
+        Have a project in mind, an opportunity to discuss, or an idea that could make a difference? I would love to hear from you. Let&apos;s connect, collaborate and explore possibilities together.
       </p>
+      <a href="#contact-form-panel" id="contact-hero-cta" class="btn">
+        <i class="fa-solid fa-paper-plane"></i> Start a Conversation
+      </a>
+    </section>
 
-      <div class="card-grid contact-grid">
-        <div class="card">
-          <h3>Contact</h3>
-          <ul style="list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 1rem;">
-            <li style="display: flex; gap: 0.8rem; align-items: center;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--green-dark)"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: var(--muted); font-weight: 500; font-size: 1.1rem; transition: color 0.2s; word-break: break-all;">tuyishimehonore63@gmail.com</a>
-            </li>
-            <li style="display: flex; gap: 0.8rem; align-items: center;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--green-dark)"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-              <a href="tel:+250791684429" style="color: var(--muted); font-weight: 500; font-size: 1.1rem; transition: color 0.2s;">+250 791 684 429 (Call)</a>
-            </li>
-            <li style="display: flex; gap: 0.8rem; align-items: center;">
-              <i class="fa-brands fa-whatsapp"></i>
-              <a href="https://wa.me/250791684429" target="_blank" rel="noopener noreferrer" style="color: var(--muted); font-weight: 500; font-size: 1.1rem; transition: color 0.2s;">+250 791 684 429 (WhatsApp)</a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Connect</h3>
-          <p>Find me online to explore new ideas, share resources, or collaborate on impact-driven work.</p>
-          <div class="social-links" style="display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap;">
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
-            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="ICT Channel" title="ICT YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://www.youtube.com/@tuyishimehonore9611" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Ministry YouTube" title="Ministry Channel"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Ministry WhatsApp" title="Ministry WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+    <!-- TWO-COLUMN CONTACT INTERFACE -->
+    <section class="section" style="margin-top: 2rem;">
+      <div class="contact-two-col">
+        <!-- LEFT SIDE: CONTACT INFORMATION -->
+        <aside class="card contact-info-panel" id="contact-info-anchor" aria-label="Contact Information">
+          <div class="contact-panel-head">
+            <h2>Contact Information</h2>
+            <p id="cms-contact-intro">Direct communication channel for schools, recruiters, technology partners, and ministries.</p>
           </div>
-        </div>
 
-        <div class="card" style="text-align: center;">
-          <h3>Download CV</h3>
-          <p>Grab a copy of my current resume to see my full experience, education, and training.</p>
-          <a class="btn" href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" download="Honore curriculum vitae ORG.pdf" style="margin-top: 1rem; display: inline-block;">Download CV</a>
-        </div>
+          <div class="contact-meta-list">
+            <div class="contact-meta-item">
+              <div class="contact-meta-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-meta-body">
+                <span>Email</span>
+                <a href="mailto:tuyishimehonore63@gmail.com" data-cms-email>tuyishimehonore63@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-email data-copy="tuyishimehonore63@gmail.com" aria-label="Copy Email Address" title="Copy Email Address">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
 
-        <div class="card">
-          <h3 data-i18n="footer-contact">Send a Message</h3>
-          <form id="contact-form">
-            <div class="form-group">
-              <label for="name" data-i18n="form-name">Name</label>
-              <input type="text" id="name" name="name" data-i18n="form-name" required>
+            <div class="contact-meta-item">
+              <div class="contact-meta-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div class="contact-meta-body">
+                <span>Professional Role</span>
+                <strong id="cms-contact-role">ICT Teacher &amp; IT Manager</strong>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="email" data-i18n="form-email">Email</label>
-              <input type="email" id="email" name="email" data-i18n="form-email" required>
+
+            <div class="contact-meta-item">
+              <div class="contact-meta-icon"><i class="fa-solid fa-school"></i></div>
+              <div class="contact-meta-body">
+                <span>Organization</span>
+                <strong id="cms-contact-org">Excel International Academy</strong>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="message" data-i18n="form-msg">Message</label>
-              <textarea id="message" name="message" rows="4" data-i18n="form-msg" required></textarea>
+
+            <div class="contact-meta-item">
+              <div class="contact-meta-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-meta-body">
+                <span>Location</span>
+                <strong id="cms-contact-location">Rwanda</strong>
+              </div>
             </div>
-            <button type="submit" class="btn" style="width: 100%;" data-i18n="form-send">Send Message</button>
+
+            <div class="contact-meta-item">
+              <div class="contact-meta-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-meta-body">
+                <span>Direct Phone &amp; WhatsApp</span>
+                <a href="tel:+250791684429" data-cms-phone>+250 791 684 429</a>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-phone data-copy="+250 791 684 429" aria-label="Copy Phone Number" title="Copy Phone Number">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-availability-box">
+            <div class="avail-pill"><span class="live-dot"></span> Available for Collaboration</div>
+            <p id="cms-contact-availability">
+              Open to professional collaboration, educational technology projects, digital innovation, ICT training and meaningful partnerships.
+            </p>
+          </div>
+
+          <div class="contact-social-row">
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/honore63" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://x.com/THonore78575" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X Twitter" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="ICT YouTube" title="ICT YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp Channel" title="Ministry WhatsApp Channel"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </aside>
+
+        <!-- RIGHT SIDE: INTERACTIVE CONTACT FORM -->
+        <div class="card contact-form-panel" id="contact-form-panel">
+          <div class="contact-panel-head">
+            <h2>Send a Direct Message</h2>
+            <p>Messages are securely saved to the portfolio inbox and dispatched via server-side notification.</p>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="contact-form-row">
+              <div class="form-group">
+                <label for="name">Full Name <span class="req-star" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required />
+                <span id="name-error" class="field-error-hint" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address <span class="req-star" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@institution.org" autocomplete="email" required />
+                <span id="email-error" class="field-error-hint" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="contact-form-row">
+              <div class="form-group">
+                <label for="organization">Organization / Institution <span class="opt-label">(Optional)</span></label>
+                <input type="text" id="organization" name="organization" placeholder="School, company, or ministry" autocomplete="organization" />
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject / Purpose of Contact <span class="req-star" aria-hidden="true">*</span></label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select purpose of inquiry...</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Job Opportunity">Job Opportunity</option>
+                  <option value="Professional Collaboration">Professional Collaboration</option>
+                  <option value="Educational Technology">Educational Technology</option>
+                  <option value="ICT Training">ICT Training</option>
+                  <option value="Software Development">Software Development</option>
+                  <option value="Project Partnership">Project Partnership</option>
+                  <option value="Speaking Engagement">Speaking Engagement</option>
+                  <option value="Academic Inquiry">Academic Inquiry</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span id="subject-error" class="field-error-hint" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Anti-spam honeypot -->
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-split">
+                <label for="message">Message <span class="req-star" aria-hidden="true">*</span></label>
+                <span id="message-char-count" class="char-counter">0 / 4000</span>
+              </div>
+              <textarea id="message" name="message" rows="6" maxlength="4000" placeholder="Hello Honore, I would like to discuss..." required></textarea>
+              <span id="message-error" class="field-error-hint" role="alert"></span>
+            </div>
+
+            <!-- Lightweight Human Verification -->
+            <div class="form-group contact-captcha-row">
+              <label for="captcha-answer">Human Check: <strong id="captcha-question">Loading...</strong> <span class="req-star" aria-hidden="true">*</span></label>
+              <div style="display:flex;gap:0.5rem;align-items:center;">
+                <input type="text" id="captcha-answer" name="captchaAnswer" inputmode="numeric" placeholder="Answer" style="max-width:130px;" required />
+                <button type="button" id="captcha-refresh-btn" class="btn btn-outline btn-sm" title="New verification question" aria-label="Refresh verification question"><i class="fa-solid fa-arrows-rotate"></i></button>
+              </div>
+              <input type="hidden" id="captcha-token" name="challengeToken" />
+              <span id="captcha-error" class="field-error-hint" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="consent-row" for="consent">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span>I agree that my information may be used to respond to my inquiry.</span>
+              </label>
+              <span id="consent-error" class="field-error-hint" role="alert"></span>
+            </div>
+
+            <button type="submit" id="contact-submit-btn" class="btn" style="width:100%;justify-content:center;padding:0.95rem 1.4rem;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div id="contact-status" role="status" aria-live="polite" style="margin-top:0.9rem;text-align:center;font-weight:600;"></div>
           </form>
-          <div id="contact-status" style="margin-top: 1rem; text-align: center; font-weight: 500;"></div>
+
+          <!-- ANIMATED SUCCESS STATE -->
+          <div id="contact-success-card" class="contact-success-card hidden" role="status" aria-live="polite">
+            <div class="success-icon-ring"><i class="fa-solid fa-check"></i></div>
+            <h3>Message Sent Successfully!</h3>
+            <p id="contact-success-text"></p>
+            <p id="contact-delivery-note" class="contact-delivery-note"></p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-top:1.25rem;">
+              <a href="#contact-info-anchor" id="success-return-btn" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Return to Contact Info</a>
+              <button type="button" id="success-another-btn" class="btn"><i class="fa-solid fa-plus"></i> Send Another Message</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -208,211 +256,73 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid-4">
-        
-        <!-- Col 1: Brand -->
-        <div class="footer-col">
-          <div class="brand-header">
-             <div class="footer-logo-zoom" aria-label="Tuyishime Honore"></div>
-             <div>
-               <h2>Tuyishime Honore</h2>
-               <span class="brand-sub">Educator • Innovator • Leader</span>
-             </div>
-          </div>
-          <p class="brand-desc" data-i18n="footer-brand-desc">Honore is a dedicated developer, teacher, ICT professional, student of Computer Science and Physics Education and Theology, discipleship mentor, and servant of God , who received salvation by God’s grace, not by works. He is passionate about transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19 through evangelism, discipleship, teaching, and Christ-centered service.</p>
-          <div class="footer-socials-square">
-             <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-             <a href="https://x.com/THonore78575" aria-label="Twitter X" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-             <a href="https://www.youtube.com/@tuyishimehonore9611" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-             <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-             <a href="https://github.com/honore63" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <div class="footer-top-bar">
+        <div class="brand-header">
+          <div class="footer-logo-zoom" aria-label="Honore Tuyishime"></div>
+          <div>
+            <h2>Honore Tuyishime</h2>
+            <span class="brand-sub">ICT Teacher &amp; IT Manager &bull; Full-Stack Developer &bull; EdTech Innovator</span>
           </div>
         </div>
-
-        <!-- Col 2: Quick Links -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-links">Quick Links</h3>
-          <ul class="clean-links">
-            <li><a href="index.html" data-i18n="nav-home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav-about">About Honore</a></li>
-            <li><a href="education.html" data-i18n="nav-edu">Academic Path</a></li>
-            <li><a href="cv.html" data-i18n="nav-cv">Curriculum Vitae</a></li>
-            <li><a href="ministry.html" data-i18n="nav-min">Christian Ministry</a></li>
-            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
-            <li><a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" style="color: #25D366; font-weight: 700; margin-top: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</a></li>
-          </ul>
+        <div class="footer-top-actions">
+          <a href="/cv.html" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Interactive CV &amp; PDF</a>
+          <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Connect</a>
         </div>
-
-        <!-- Col 3: Professional Experience -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-roles">Professional Roles</h3>
-          <ul class="clean-links">
-            <li><a href="roles.html" data-i18n="nav-roles">STEM Educator</a></li>
-            <li><a href="roles.html">ICT Training Lead</a></li>
-            <li><a href="development.html">Web Development</a></li>
-            <li><a href="ministry.html">Spiritual Ministry</a></li>
-            <li><a href="roles.html">EdTech Consultant</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Contact -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-contact">Get In Touch</h3>
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-            <div class="contact-text">
-              <span>Call Me</span>
-              <a href="tel:+250791684429" style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
-            </div>
-          </div>
-          
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div class="contact-text">
-              <span>Email Me</span>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: #fff; text-decoration: none;"><strong>tuyishimehonore63@gmail.com</strong></a>
-            </div>
-          </div>
-
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
-            <div class="contact-text">
-              <span>My GitHub</span>
-              <a href="https://github.com/honore63" target="_blank" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
-            </div>
-          </div>
-
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div class="contact-text">
-              <span>My Location</span>
-              <strong>Nyagatare, Rwanda</strong>
-              <small>Eastern Province</small>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- FAQ Section -->
-      <div class="footer-faq">
-        <h3 data-i18n="footer-faq-title">Frequently Asked Questions</h3>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <h4 data-i18n="faq-q1">How can I contact Honore for ICT training?</h4>
-            <p data-i18n="faq-a1">You can reach out via the <a href="contact.html">Contact Page</a> or via email directly at tuyishimehonore63@gmail.com.</p>
+      <div class="footer-grid-4">
+        <div class="footer-col">
+          <h3>About Honore</h3>
+          <p class="brand-desc" data-i18n="footer-brand-desc">Honore Tuyishime is an ICT Teacher &amp; IT Manager at Excel International Academy, full-stack developer, STEM educator, and EdTech innovator dedicated to transforming education through technology.</p>
+          <div class="footer-socials-square">
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/THonore78575" aria-label="X Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/honore63" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" aria-label="ICT YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
           </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q2">Where can I find Honore's latest projects?</h4>
-            <p data-i18n="faq-a2">All active projects, including the Digital Lesson Plan and ICT Hub, are showcased in the <a href="projects.html">Projects Showcase</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer-links">Navigation</h3>
+          <ul class="clean-links">
+            <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav-about">About Me</a></li>
+            <li><a href="roles.html" data-i18n="nav-roles">Experience</a></li>
+            <li><a href="education.html" data-i18n="nav-edu">Education</a></li>
+            <li><a href="development.html" data-i18n="nav-dev">Skills</a></li>
+            <li><a href="cv.html" data-i18n="nav-cv">Achievements &amp; CV</a></li>
+            <li><a href="ministry.html" data-i18n="nav-min">Publications</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Featured Projects</h3>
+          <ul class="clean-links">
+            <li><a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer">Excel International Academy</a></li>
+            <li><a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer">EIA Report System</a></li>
+            <li><a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer">RMS MIS Portal</a></li>
+            <li><a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer">Digital Lesson Plan</a></li>
+            <li><a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer">21st Century Teacher Assist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer-contact">Direct Contact</h3>
+          <div class="contact-block">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-text"><span>Phone</span><a href="tel:+250791684429" data-cms-phone style="color:#fff;"><strong>+250 791 684 429</strong></a></div>
           </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q3">Is Honore available for professional consultations?</h4>
-            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel.</p>
-          </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q4">Where can I watch Honore's preaching and homiletics lessons?</h4>
-            <p data-i18n="faq-a4">You can reach out to Honore and watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank">YouTube link</a>.</p>
+          <div class="contact-block">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-text"><span>Email</span><a href="mailto:tuyishimehonore63@gmail.com" data-cms-email style="color:#fff;"><strong>tuyishimehonore63@gmail.com</strong></a></div>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Tuyishime Honore. All rights reserved. | Transforming Education &amp; Lives in Rwanda</p>
+        <p id="cms-footer-copyright">&copy; 2026 Honore Tuyishime. All rights reserved. &bull; <a href="/admin" style="color:#6ee7b7;">Admin Portal</a></p>
+        <button type="button" class="footer-back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"><i class="fa-solid fa-arrow-up"></i> Back to Top</button>
       </div>
     </div>
   </footer>
 
-  <div id="ai-widget" class="ai-widget collapsed" aria-label="AI chat assistant">
-    <button id="ai-toggle" class="ai-toggle" type="button" aria-expanded="false" aria-label="Chat with Honore" title="Click to open the chat">Chat with Honore</button>
-    <div class="ai-panel" role="dialog" aria-label="AI chat">
-      <div class="ai-header">
-        <div class="ai-profile">
-          <img class="ai-avatar" src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore" />
-          <div>
-            <div class="ai-name">Honore</div>
-            <div class="ai-status">Live chart</div>
-          </div>
-        </div>
-        <button id="ai-close" class="ai-close" type="button" aria-label="Close">&times;</button>
-      </div>
-      <div class="ai-live" aria-label="Live status">
-        <span class="ai-bar"></span>
-        <span class="ai-bar"></span>
-        <span class="ai-bar"></span>
-      </div>
-      <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
-      <div class="prompt-container">
-        <form id="ai-form" class="prompt-box">
-          <textarea id="ai-input" class="prompt-input" placeholder="Hi! I'm Honore's AI assistant. Ask me anything about my work." required></textarea>
-          <div class="prompt-toolbar">
-            <div class="prompt-toolbar-left">
-              <label class="prompt-tool-btn" title="Upload a document">
-                <input type="file" id="ai-file" accept=".txt,.pdf" style="display:none;" />
-                <i class="fa-solid fa-plus"></i>
-              </label>
-              <span class="prompt-tool-btn"><i class="fa-solid fa-bolt"></i> Fast</span>
-              <span class="prompt-tool-btn"><i class="fa-solid fa-angle-up"></i> Gemini</span>
-            </div>
-            <div class="prompt-toolbar-right">
-              <button type="button" class="prompt-tool-btn" title="Voice input"><i class="fa-solid fa-microphone"></i></button>
-              <button type="submit" class="prompt-send-btn" title="Send"><i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </div>
-        </form>
-        <div id="ai-file-status" class="ai-file-status"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PDF.js for AI Document Analysis -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- Supabase CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Supabase Client Initialization -->
-  <script src="../database/supabaseClient.js"></script>
-  <script src="assets/js/script.js?v=1.1"></script>
-  <!-- Reusable Modal for Document Previews -->
-  <div id='cv-modal' class='modal' role='dialog' aria-modal='true' aria-labelledby='modal-title' style='display: none;'>
-    <div class='modal-content'>
-      <div class='modal-header'>
-        <h3 id='modal-title'>Document Preview</h3>
-        <button id='modal-close' class='modal-close' aria-label='Close modal'>&times;</button>
-      </div>
-      <div class='modal-body'>
-        <iframe id='modal-iframe' src='' title='Document Preview'></iframe>
-      </div>
-    </div>
-  </div>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-      const navLinks = document.querySelectorAll('.nav-links a');
-      navLinks.forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
-          link.classList.add('active');
-        }
-      });
-    });
-  </script>
+  <script src="assets/js/script.js?v=2.0"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

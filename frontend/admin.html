@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Portal | Honore Tuyishime Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/admin.css?v=3.0" />
+  <link rel="icon" type="image/png" href="/assets/images/favicon-circle.png" />
+</head>
+<body>
+  <!-- LOGIN VIEW (/admin/login) -->
+  <section id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="/assets/images/profile.jpg" alt="Honore Tuyishime" />
+        <div>
+          <h1>Portfolio Admin CMS</h1>
+          <p>Secure Management Portal &bull; Neon PostgreSQL</p>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-username">Admin Email</label>
+          <input id="login-username" name="username" type="email" autocomplete="username" placeholder="Enter administrator email" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+        </div>
+        <p id="login-error" class="adm-error-msg"></p>
+        <button id="login-submit-btn" type="submit" class="btn" style="width:100%;justify-content:center;padding:0.78rem;">
+          <i class="fa-solid fa-lock"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <div style="margin-top:0.9rem;text-align:center;">
+        <button id="toggle-reset-btn" type="button" class="link-btn">Forgot or need to reset password?</button>
+      </div>
+
+      <form id="reset-panel" class="reset-panel hidden">
+        <hr class="adm-divider" />
+        <p class="adm-muted-note">Step 1: Request a server reset token for your admin email. Step 2: Enter the token (or recovery key) and new password.</p>
+        <div class="field">
+          <label for="reset-email">Admin Email</label>
+          <input id="reset-email" name="email" type="email" placeholder="Enter administrator email" required />
+        </div>
+        <button id="request-reset-btn" type="button" class="btn btn-secondary btn-sm" style="margin-bottom:0.85rem;">
+          <i class="fa-solid fa-paper-plane"></i> Generate Server Reset Token
+        </button>
+        <div class="field">
+          <label for="reset-token">Reset Token / Recovery Key</label>
+          <input id="reset-token" name="token" type="text" placeholder="Paste server reset token" />
+        </div>
+        <div class="field">
+          <label for="reset-new-password">New Password (min 8 characters)</label>
+          <input id="reset-new-password" name="newPassword" type="password" minlength="8" placeholder="New strong password" />
+        </div>
+        <p id="reset-status" class="adm-muted-note"></p>
+        <button id="confirm-reset-btn" type="button" class="btn" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-key"></i> Complete Password Reset
+        </button>
+      </form>
+
+      <div style="margin-top:1.25rem;text-align:center;">
+        <a href="/" style="font-size:0.85rem;color:#6ee7b7;font-weight:600;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Public Portfolio
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="dashboard-view" class="admin-layout hidden">
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <img src="/assets/images/profile.jpg" alt="Honore" />
+        <div>
+          <strong>Honore CMS</strong>
+          <span>Full Portfolio Control</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+        <button class="nav-item" data-tab="cv"><i class="fa-solid fa-file-pdf"></i> CV Management</button>
+        <button class="nav-item" data-tab="profile"><i class="fa-solid fa-user-gear"></i> Profile, Bio &amp; Hero</button>
+        <button class="nav-item" data-tab="experiences"><i class="fa-solid fa-briefcase"></i> Experiences</button>
+        <button class="nav-item" data-tab="education"><i class="fa-solid fa-graduation-cap"></i> Education</button>
+        <button class="nav-item" data-tab="skills"><i class="fa-solid fa-code"></i> Skills</button>
+        <button class="nav-item" data-tab="projects"><i class="fa-solid fa-rocket"></i> Projects</button>
+        <button class="nav-item" data-tab="gallery"><i class="fa-solid fa-images"></i> Photo Gallery</button>
+        <button class="nav-item" data-tab="certificates"><i class="fa-solid fa-award"></i> Certificates</button>
+        <button class="nav-item" data-tab="publications"><i class="fa-solid fa-book-open"></i> Publications</button>
+        <button class="nav-item" data-tab="media"><i class="fa-solid fa-photo-film"></i> Media Library</button>
+        <button class="nav-item" data-tab="appearance"><i class="fa-solid fa-palette"></i> Design &amp; Pages</button>
+        <button class="nav-item" data-tab="inbox"><i class="fa-solid fa-inbox"></i> Contact Inbox <span id="inbox-badge" class="nav-badge hidden">0</span></button>
+        <button class="nav-item" data-tab="security"><i class="fa-solid fa-shield-halved"></i> Account &amp; Logs</button>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button id="mobile-sidebar-btn" class="btn btn-secondary btn-sm mobile-menu-btn" type="button" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="breadcrumb">
+            <span>Admin Portal / <span id="crumb-sub">Overview</span></span>
+            <strong id="crumb-title">Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="admin-search" type="search" placeholder="Filter current tab..." />
+          </div>
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Site
+          </a>
+          <span id="admin-user-pill" class="pill pill-green">honore</span>
+          <button id="logout-btn" type="button" class="btn btn-danger btn-sm">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <main id="admin-workspace" class="admin-content"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Admin Modal (Preview, Full Message, Media Picker) -->
+  <div id="adm-modal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="adm-modal-title">
+    <div class="adm-modal-card">
+      <div class="panel-head" style="margin-bottom:1rem;">
+        <h2 id="adm-modal-title">Preview</h2>
+        <button id="adm-modal-close" type="button" class="btn btn-secondary btn-sm" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="adm-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/admin.js?v=3.0"></script>
+</body>
+</html>

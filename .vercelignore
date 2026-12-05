@@ -1,7 +1,6 @@
-# Ignore backend files for static deployment
-server.js
-package.json
-package-lock.json
+# Ignore local environment and editor files for Vercel deployment
+.env
+.env.local
 node_modules
 npm-debug.log
 .vscode

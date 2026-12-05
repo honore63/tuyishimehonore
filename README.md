@@ -1,4 +1,4 @@
-﻿# 🎓 Tuyishime Honore's Professional Portfolio
+# 🎓 Tuyishime Honore's Professional Portfolio
 
 Welcome to the official repository for **Tuyishime Honore's Portfolio**. This project showcases the work of a passionate educator, ICT Trainer, and Education Technology Advocate based in Rwanda.
 
@@ -16,17 +16,23 @@ The project is organized following a professional frontend/backend architecture:
 
 ```plaintext
 tuyishime-honore-portfolio/
-├── frontend/             # The visual part of the website
-│   ├── assets/           # Static assets
-│   │   ├── css/          # Custom stylesheets (Vanilla CSS)
-│   │   ├── js/           # Interactive logic (Vanilla JS)
-│   │   ├── images/       # Professional photos and assets
-│   │   └── videos/       # Project demonstrations
-│   └── *.html            # Structured HTML5 semantic pages
-├── backend/              # Server-side logic and API integrations
-├── database/             # Supabase configurations and client side DB logic
+├── api/                  # Vercel Serverless API routes (contact, health)
+├── src/                  # TypeScript source architecture
+│   ├── frontend/         # Modular TS (i18n, accessibility, chat, contact, navigation, etc.)
+│   ├── database/         # Typed Neon PostgreSQL client & schema helpers
+│   └── backend/          # Typed Express + AI + PostgreSQL server
+├── frontend/             # Static web deliverables (HTML5, CSS3, compiled JS bundle)
+│   ├── assets/
+│   │   ├── css/          # Custom responsive stylesheet
+│   │   ├── js/           # Compiled JS bundle (built from src/frontend/main.ts)
+│   │   └── images/       # Professional photos and icons
+│   └── *.html            # Semantic HTML5 pages
+├── backend/              # Compiled Node.js server output (built from src/backend/server.ts)
+├── database/             # Compiled Neon DB helper & schema.sql
 ├── docs/                 # Certificates, CV data, and project documentation
-├── package.json          # Project configuration and dependencies
+├── package.json          # TypeScript/esbuild build & typecheck scripts
+├── tsconfig.json         # Strict TypeScript config (frontend)
+├── tsconfig.backend.json # Strict TypeScript config (backend, database & api)
 └── vercel.json           # Vercel deployment and routing configuration
 ```
 
@@ -34,11 +40,12 @@ tuyishime-honore-portfolio/
 
 ## 🛠️ Technologies Used
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+), FontAwesome
-- **Backend**: Node.js (Vercel Serverless)
-- **Database**: Supabase (PostgreSQL)
+- **Frontend**: HTML5, CSS3, TypeScript, compiled JavaScript (ES2020+), FontAwesome
+- **Backend**: Node.js, Express, TypeScript
+- **Database**: Neon PostgreSQL (`pg`)
+- **Tooling**: TypeScript (`tsc`), `esbuild`
 - **Deployment**: Vercel
-- **AI Integration**: Custom AI Assistant powered by Google Gemini / OpenAI
+- **AI Integration**: Custom AI Assistant powered by Google Gemini / Groq / OpenAI
 
 ---
 
@@ -54,10 +61,11 @@ tuyishime-honore-portfolio/
 
 ## ⚙️ Setup and Deployment
 
-### Running Locally
-1. Clone the repository.
-2. If you have a local server extension (like Live Server in VS Code), open `frontend/index.html`.
-3. To test Supabase integration, ensure the `database/supabaseClient.js` is correctly configured with your environment variables.
+### Building TypeScript & Running Locally
+1. Install dependencies (once): `npm install`
+2. Configure `.env` (copy `.env.example` to `.env` and set `DATABASE_URL` to your Neon PostgreSQL connection string).
+3. Run strict type-checking and compile TypeScript to JavaScript: `npm run build`
+4. Start the local backend/API server (`npm start`) for contact form storage (`/api/contact`) and AI chat endpoints, or deploy to Vercel with `DATABASE_URL` set in Project Environment Variables.
 
 ### Deploying to Vercel
 This project is pre-configured for Vercel. 

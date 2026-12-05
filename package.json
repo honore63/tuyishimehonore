@@ -1,5 +1,37 @@
-﻿{
-    "private":  true,
-    "name":  "tuyishime-honore-portfolio",
-    "version":  "1.0.0"
+{
+  "private": true,
+  "name": "tuyishime-honore-portfolio",
+  "version": "2.0.0",
+  "description": "Tuyishime Honore's Professional Portfolio — TypeScript, JavaScript & Neon PostgreSQL Architecture",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.backend.json --noEmit",
+    "build:frontend": "esbuild src/frontend/main.ts --bundle --format=iife --target=es2020 --sourcemap --outfile=frontend/assets/js/script.js",
+    "build:admin": "esbuild src/admin/admin.ts --bundle --format=iife --target=es2020 --sourcemap --outfile=frontend/assets/js/admin.js",
+    "build:database": "esbuild src/database/neonClient.ts --bundle --platform=node --packages=external --format=cjs --outfile=database/neonClient.js",
+    "build:backend": "esbuild src/backend/server.ts --bundle --platform=node --packages=external --format=cjs --outfile=backend/server.js",
+    "build:preview": "esbuild src/backend/previewServer.ts --bundle --platform=node --packages=external --format=cjs --outfile=backend/previewServer.js",
+    "build": "npm run typecheck && npm run build:frontend && npm run build:admin && npm run build:database && npm run build:backend && npm run build:preview",
+    "preview": "node backend/previewServer.js",
+    "start": "node backend/server.js",
+    "dev": "esbuild src/frontend/main.ts --bundle --format=iife --target=es2020 --sourcemap --watch --outfile=frontend/assets/js/script.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.3.1",
+    "nodemailer": "^10.6.3",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.5.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
 }

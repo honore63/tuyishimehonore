@@ -1,10 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christian Ministry | Tuyishime Honore</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
+  <meta name="description" content="Christian ministry, preaching archives, theological studies at Promise Bible Centre (PBC) &amp; AMCC, and gospel outreach by Tuyishime Honore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.0" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
@@ -16,19 +20,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#064e3b">
 </head>
-<body>
+<body data-page="ministry">
   <nav class="nav" aria-label="Primary">
-      <div class="nav-brand"><span class="cyan">TUYISHIME</span> <span class="orange">HONORE</span> <span class="white">PROFILE</span></div>
+      <a href="index.html" class="nav-brand"><img src="assets/images/favicon-circle.png" alt="Honore Tuyishime" class="nav-brand-avatar" /><span class="nav-brand-stack"><span class="nav-brand-title">Honore Tuyishime</span><span class="nav-brand-sub">ICT &bull; EDTECH &bull; SOFTWARE</span></span></a>
       <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
       <div class='nav-links'>
         <a href="index.html" data-i18n="nav-home">Home</a>
-        <a href="about.html" data-i18n="nav-about">About</a>
-        <a href="roles.html" data-i18n="nav-roles">Roles</a>
-        <a href="development.html" data-i18n="nav-dev">Development</a>
+        <a href="about.html" data-i18n="nav-about">About Me</a>
+        <a href="roles.html" data-i18n="nav-roles">Experience</a>
         <a href="education.html" data-i18n="nav-edu">Education</a>
+        <a href="development.html" data-i18n="nav-dev">Skills</a>
         <a href="projects.html" data-i18n="nav-proj">Projects</a>
-        <a href="cv.html" data-i18n="nav-cv">CV</a>
-        <a href="ministry.html" data-i18n="nav-min">Ministry</a>
+        <a href="cv.html" data-i18n="nav-cv">Achievements</a>
+        <a href="ministry.html" data-i18n="nav-min">Publications</a>
         <a href="contact.html" data-i18n="nav-contact">Contact</a>
       </div>
       <div class="nav-accessibility">
@@ -52,7 +56,8 @@
             <span class="acc-label" data-i18n="acc-font-type">Font Type</span>
             <select id="font-type-selector" class="font-selector">
               <optgroup label="⭐ Top 10 for Portfolio">
-                <option value="Inter" selected>Inter</option>
+                <option value="Portfolio Default" selected>Portfolio Default (Montserrat &amp; Aptos)</option>
+                <option value="Inter">Inter</option>
                 <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
                 <option value="Poppins">Poppins</option>
                 <option value="Manrope">Manrope</option>
@@ -176,127 +181,66 @@
       <!-- Video Wall -->
       <!-- Ministry Video Wall -->
       <h3 style='margin-bottom: 2rem; color: var(--green-dark); border-left: 5px solid #ff0000; padding-left: 1.5rem; font-size: 2rem;'>Ministry Video Archives</h3>
-      <div class='card-grid' style='grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 4rem;'>
+      <div id="cms-publications-grid" class='video-wall-grid'>
         
         <!-- Video: PBC Homiletics -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column; border-top: 4px solid var(--gold);'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/9FSDNYlUieU?rel=0&amp;modestbranding=1' title='PBC Homiletics Lesson' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>PBC PREACHING: HOMILETICS LESSON</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Promise Bible Center (PBC) // TUYISHIME Honore</p>
+        <div class='card video-card-compact' style='border-top: 4px solid var(--gold);'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/9FSDNYlUieU' data-video-title='PBC Homiletics Lesson'><img src='https://img.youtube.com/vi/9FSDNYlUieU/hqdefault.jpg' alt='PBC Preaching: Homiletics Lesson' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div>
+           <div class='video-compact-body'>
+             <span class='video-compact-cat'>Homiletics</span>
+             <h4>PBC PREACHING: HOMILETICS LESSON</h4>
+             <p>Promise Bible Center (PBC) // TUYISHIME Honore</p>
            </div>
         </div>
         
         <!-- Video 1 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/2NCixEXk3xw?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>IMBARAGA ZA MWUKA WERA ZIZANWA NO GUTEGEREZA</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intumwa zategerereje mumurwa // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/2NCixEXk3xw' data-video-title='Imbaraga za Mwuka Wera'><img src='https://img.youtube.com/vi/2NCixEXk3xw/hqdefault.jpg' alt='Imbaraga za Mwuka Wera' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Ministry</span><h4>IMBARAGA ZA MWUKA WERA ZIZANWA NO GUTEGEREZA</h4><p>Intumwa zategerereje mumurwa // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 2 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/nSuYn-qZ-EU?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>URUKUNDO: IKIMENYETSO CYUMUNTU UFITE MWUKA WERA</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Bive mumagambo bijye mubikorwa // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/nSuYn-qZ-EU' data-video-title='Urukundo'><img src='https://img.youtube.com/vi/nSuYn-qZ-EU/hqdefault.jpg' alt='Urukundo' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Ministry</span><h4>URUKUNDO: IKIMENYETSO CYUMUNTU UFITE MWUKA WERA</h4><p>Bive mumagambo bijye mubikorwa // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 3 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/Hy4zwE5IFpA?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>KUGENDA KWA YESU BYATUMYE UMUFASHA AZA (UMWUKA WERA)</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Kuzuzwa mwuka wera iteka // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/Hy4zwE5IFpA' data-video-title='Kugenda kwa Yesu'><img src='https://img.youtube.com/vi/Hy4zwE5IFpA/hqdefault.jpg' alt='Kugenda kwa Yesu' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Ministry</span><h4>KUGENDA KWA YESU BYATUMYE UMUFASHA AZA (UMWUKA WERA)</h4><p>Kuzuzwa mwuka wera iteka // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 4 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/8_UyFSrQblc?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>UBUNTU TWAGIRIWE: CEP-UR CE RUKARA CAMPUS</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Amateraniro yo kucyumweru // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/8_UyFSrQblc' data-video-title='Ubuntu Twagiriwe'><img src='https://img.youtube.com/vi/8_UyFSrQblc/hqdefault.jpg' alt='Ubuntu Twagiriwe' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Campus Ministry</span><h4>UBUNTU TWAGIRIWE: CEP-UR CE RUKARA CAMPUS</h4><p>Amateraniro yo kucyumweru // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 5 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/yd7NAjBhVBI?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>GUTWARA INKOTA Y�UMWUKA ARIYO JAMBO RY�IMANA</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honor</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/yd7NAjBhVBI' data-video-title='Inkota y Umwuka'><img src='https://img.youtube.com/vi/yd7NAjBhVBI/hqdefault.jpg' alt='Inkota y Umwuka' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>GUTWARA INKOTA Y'UMWUKA ARIYO JAMBO RY'IMANA</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 6 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/ENXnJEVuzqU?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>KWAMBARA AGAKIZA NK�INGOFERO</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/ENXnJEVuzqU' data-video-title='Ingofero y Agakiza'><img src='https://img.youtube.com/vi/ENXnJEVuzqU/hqdefault.jpg' alt='Ingofero y Agakiza' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>KWAMBARA AGAKIZA NK'INGOFERO</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 7 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/ELMZphhJr1A?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>KWIZERA NK'INGABO ITURINDA IMYAMBI YAKA UMURIRO</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/ELMZphhJr1A' data-video-title='Ingabo yo Kwizera'><img src='https://img.youtube.com/vi/ELMZphhJr1A/hqdefault.jpg' alt='Ingabo yo Kwizera' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>KWIZERA NK'INGABO ITURINDA IMYAMBI YAKA UMURIRO</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 8 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/9wf3VLy-Fzg?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>GUKWETA INKWETO Z�UBUTUMWA BWIZA BW�AMAHORO</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/9wf3VLy-Fzg' data-video-title='Inkweto z Ubutumwa Bwiza'><img src='https://img.youtube.com/vi/9wf3VLy-Fzg/hqdefault.jpg' alt='Inkweto z Ubutumwa Bwiza' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>GUKWETA INKWETO Z'UBUTUMWA BWIZA BW'AMAHORO</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 9 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/ea-8-N5qnNg?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>KWAMBARA GUKIRANUKA NK'ICYUMA GIKINGIRA IGITUZA</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/ea-8-N5qnNg' data-video-title='Kwambara Gukiranuka'><img src='https://img.youtube.com/vi/ea-8-N5qnNg/hqdefault.jpg' alt='Kwambara Gukiranuka' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>KWAMBARA GUKIRANUKA NK'ICYUMA GIKINGIRA IGITUZA</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
 
         <!-- Video 10 -->
-        <div class='card' style='padding: 0; overflow: hidden; border-radius: 0; display: flex; flex-direction: column;'>
-           <div style='aspect-ratio: 16/9; background: #000;'>
-             <iframe style='width: 100%; height: 100%; border:0;' src='https://www.youtube.com/embed/nCpHdh8HAM4?rel=0&amp;modestbranding=1' title='Ministry Video' allowfullscreen></iframe>
-           </div>
-           <div style='padding: 1.5rem; flex-grow: 1;'>
-             <h4 style='font-size: 1rem; margin-bottom: 0.5rem; line-height: 1.4;'>GUKENYERA UKURI: INTWARO Y'UMUKRISTO</h4>
-             <p style='font-size: 0.85rem; color: var(--muted);'>Intwaro y'umukristo murugamba // TUYISHIME Honore</p>
-           </div>
+        <div class='card video-card-compact'>
+           <div class='video-facade' data-video-embed='https://www.youtube.com/embed/nCpHdh8HAM4' data-video-title='Gukenyera Ukuri'><img src='https://img.youtube.com/vi/nCpHdh8HAM4/hqdefault.jpg' alt='Gukenyera Ukuri' loading='lazy' /><span class='video-play-chip'><i class='fa-solid fa-play'></i></span></div><div class='video-compact-body'><span class='video-compact-cat'>Armor of God</span><h4>GUKENYERA UKURI: INTWARO Y'UMUKRISTO</h4><p>Intwaro y'umukristo murugamba // TUYISHIME Honore</p></div>
         </div>
       </div>
       <!-- Schools of Theology -->
@@ -358,96 +302,97 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid-4">
-        
-        <!-- Col 1: Brand -->
-        <div class="footer-col">
-          <div class="brand-header">
-             <div class="footer-logo-zoom" aria-label="Tuyishime Honore"></div>
-             <div>
-               <h2>Tuyishime Honore</h2>
-               <span class="brand-sub">Educator • Innovator • Leader</span>
-             </div>
+      <div class="footer-top-bar">
+        <div class="brand-header">
+          <div class="footer-logo-zoom" aria-label="Honore Tuyishime"></div>
+          <div>
+            <h2>Honore Tuyishime</h2>
+            <span class="brand-sub">ICT Teacher &amp; IT Manager &bull; Full-Stack Developer &bull; EdTech Innovator</span>
           </div>
-          <p class="brand-desc" data-i18n="footer-brand-desc">Honore is a dedicated developer, teacher, ICT professional, student of Computer Science and Physics Education and Theology, discipleship mentor, and servant of God , who received salvation by God’s grace, not by works. He is passionate about transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19 through evangelism, discipleship, teaching, and Christ-centered service.</p>
+        </div>
+        <div class="footer-top-actions">
+          <a href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" download="Honore curriculum vitae ORG.pdf" class="btn btn-outline"><i class="fa-solid fa-download"></i> Download CV</a>
+          <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Connect</a>
+        </div>
+      </div>
+
+      <div class="footer-grid-4">
+        <div class="footer-col">
+          <h3>About Honore</h3>
+          <p class="brand-desc" data-i18n="footer-brand-desc">Honore Tuyishime is an ICT Teacher &amp; IT Manager at Excel International Academy, full-stack developer, STEM educator, ICT trainer, student of Computer Science and Physics Education and Theology, and servant of God dedicated to transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19.</p>
           <div class="footer-socials-square">
-             <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-             <a href="https://x.com/THonore78575" aria-label="Twitter X" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-             <a href="https://www.youtube.com/@tuyishimehonore9611" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-             <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-             <a href="https://github.com/honore63" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/THonore78575" aria-label="X Twitter" title="X (Twitter)" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/honore63" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" aria-label="ICT YouTube" title="ICT YouTube Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp Channel" title="Ministry WhatsApp Channel" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
 
-        <!-- Col 2: Quick Links -->
         <div class="footer-col">
-          <h3 data-i18n="footer-links">Quick Links</h3>
+          <h3 data-i18n="footer-links">Navigation</h3>
           <ul class="clean-links">
             <li><a href="index.html" data-i18n="nav-home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav-about">About Honore</a></li>
-            <li><a href="education.html" data-i18n="nav-edu">Academic Path</a></li>
-            <li><a href="cv.html" data-i18n="nav-cv">Curriculum Vitae</a></li>
-            <li><a href="ministry.html" data-i18n="nav-min">Christian Ministry</a></li>
-            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
-
-            <li><a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" style="color: #25D366; font-weight: 700; margin-top: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</a></li>
+            <li><a href="about.html" data-i18n="nav-about">About Me</a></li>
+            <li><a href="roles.html" data-i18n="nav-roles">Experience</a></li>
+            <li><a href="education.html" data-i18n="nav-edu">Education</a></li>
+            <li><a href="development.html" data-i18n="nav-dev">Skills &amp; CPD</a></li>
+            <li><a href="cv.html" data-i18n="nav-cv">Achievements &amp; CV</a></li>
+            <li><a href="ministry.html" data-i18n="nav-min">Publications &amp; Ministry</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Professional Experience -->
         <div class="footer-col">
-          <h3 data-i18n="footer-roles">Professional Roles</h3>
+          <h3>Featured Projects</h3>
           <ul class="clean-links">
-            <li><a href="roles.html" data-i18n="nav-roles">STEM Educator</a></li>
-            <li><a href="roles.html">ICT Training Lead</a></li>
-            <li><a href="development.html">Web Development</a></li>
-            <li><a href="ministry.html">Spiritual Ministry</a></li>
-            <li><a href="roles.html">EdTech Consultant</a></li>
+            <li><a href="projects.html">All Projects Showcase</a></li>
+            <li><a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer">Excel International Academy</a></li>
+            <li><a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer">EIA Report System</a></li>
+            <li><a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer">RMS MIS Portal</a></li>
+            <li><a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer">Digital Lesson Plan</a></li>
+            <li><a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer">21st Century Teacher Assist</a></li>
+            <li><a href="https://ptrprogram.vercel.app/" target="_blank" rel="noopener noreferrer">PTR Alumni Network</a></li>
           </ul>
         </div>
 
-        <!-- Col 4: Contact -->
         <div class="footer-col">
-          <h3 data-i18n="footer-contact">Get In Touch</h3>
+          <h3 data-i18n="footer-contact">Direct Contact</h3>
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
             <div class="contact-text">
-              <span>Call Me</span>
-              <a href="tel:+250791684429" style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
+              <span>Phone &amp; WhatsApp</span>
+              <a href="tel:+250791684429" data-cms-phone style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
             </div>
           </div>
-          
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="contact-text">
-              <span>Email Me</span>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: #fff; text-decoration: none;"><strong>tuyishimehonore63@gmail.com</strong></a>
+              <span>Email</span>
+              <a href="mailto:tuyishimehonore63@gmail.com" data-cms-email style="color: #fff; text-decoration: none; word-break: break-all;"><strong>tuyishimehonore63@gmail.com</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
             <div class="contact-text">
-              <span>My GitHub</span>
-              <a href="https://github.com/honore63" target="_blank" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
+              <span>GitHub Profile</span>
+              <a href="https://github.com/honore63" target="_blank" rel="noopener noreferrer" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
             </div>
           </div>
-
           <div class="contact-block">
             <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
             <div class="contact-text">
-              <span>My Location</span>
+              <span>Location</span>
               <strong>Nyagatare, Rwanda</strong>
-              <small>Eastern Province</small>
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- FAQ Section -->
-      <div class="footer-faq">
-        <h3 data-i18n="footer-faq-title">Frequently Asked Questions</h3>
+      <details class="footer-faq-drawer">
+        <summary>
+          <span data-i18n="footer-faq-title">Frequently Asked Questions (Training, Projects, Consultations &amp; Ministry)</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </summary>
         <div class="faq-grid">
           <div class="faq-item">
             <h4 data-i18n="faq-q1">How can I contact Honore for ICT training?</h4>
@@ -459,17 +404,20 @@
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q3">Is Honore available for professional consultations?</h4>
-            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel.</p>
+            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>.</p>
           </div>
           <div class="faq-item">
             <h4 data-i18n="faq-q4">Where can I watch Honore's preaching and homiletics lessons?</h4>
-            <p data-i18n="faq-a4">You can reach out to Honore and watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank">YouTube link</a>.</p>
+            <p data-i18n="faq-a4">You can watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank" rel="noopener noreferrer">YouTube link</a>.</p>
           </div>
         </div>
-      </div>
+      </details>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Tuyishime Honore. All rights reserved. | Transforming Education &amp; Lives in Rwanda</p>
+        <p id="cms-footer-copyright">&copy; 2026 Honore Tuyishime. All rights reserved. | Transforming Education &amp; Lives in Rwanda &bull; <a href="admin.html" style="color: #6ee7b7; text-decoration: underline;">Admin Portal</a></p>
+        <button type="button" class="footer-back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          <i class="fa-solid fa-arrow-up"></i> Back to Top
+        </button>
       </div>
     </div>
   </footer>
@@ -482,7 +430,7 @@
           <img class="ai-avatar" src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore" />
           <div>
             <div class="ai-name">Honore</div>
-            <div class="ai-status">Live chart</div>
+            <div class="ai-status">Online · AI Assistant</div>
           </div>
         </div>
         <button id="ai-close" class="ai-close" type="button" aria-label="Close">&times;</button>
@@ -517,9 +465,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../database/supabaseClient.js"></script>
-  <script src="assets/js/script.js?v=1.1"></script>
+  <script src="assets/js/script.js?v=2.0"></script>
   
   <script>
     document.addEventListener('DOMContentLoaded', () => {

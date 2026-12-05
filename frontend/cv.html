@@ -1,901 +1,167 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV & Credentials | Tuyishime Honore</title>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
-<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' />
+  <title>Interactive Professional CV | Honore Tuyishime</title>
+  <meta name="description" content="Interactive Curriculum Vitae and downloadable A4 PDF resume for Honore Tuyishime — ICT Educator, IT Manager, and Full-Stack Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="icon" type="image/jpeg" href="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/images/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png" />
-
-  <link rel="manifest" href="manifest.json">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#064e3b">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#064e3b" />
 </head>
-<body>
+<body data-page="cv">
   <nav class="nav" aria-label="Primary">
-      <div class="nav-brand"><span class="cyan">TUYISHIME</span> <span class="orange">HONORE</span> <span class="white">PROFILE</span></div>
-      <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
-      <div class='nav-links'>
-        <a href="index.html" data-i18n="nav-home">Home</a>
-        <a href="about.html" data-i18n="nav-about">About</a>
-        <a href="roles.html" data-i18n="nav-roles">Roles</a>
-        <a href="development.html" data-i18n="nav-dev">Development</a>
-        <a href="education.html" data-i18n="nav-edu">Education</a>
-        <a href="projects.html" data-i18n="nav-proj">Projects</a>
-        <a href="cv.html" data-i18n="nav-cv">CV</a>
-        <a href="ministry.html" data-i18n="nav-min">Ministry</a>
-        <a href="contact.html" data-i18n="nav-contact">Contact</a>
-      </div>
-      <div class="nav-accessibility">
-        <button id="acc-btn" class="acc-btn" title="Accessibility Settings" aria-label="Accessibility Settings">
-          <i class="fa-solid fa-universal-access"></i>
-        </button>
-        <div id="acc-dropdown" class="acc-dropdown">
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-language">Language / Langue</span>
-            <div class="lang-switcher">
-              <button class="lang-btn active" data-lang="en">
-                <img src="https://flagcdn.com/h20/gb.png" alt="English" style="width: 18px;"> EN
-              </button>
-              <button class="lang-btn" data-lang="fr">
-                <img src="https://flagcdn.com/h20/fr.png" alt="Français" style="width: 18px;"> FR
-              </button>
-            </div>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/favicon-circle.png" alt="Honore Tuyishime" class="nav-brand-avatar" />
+      <span class="nav-brand-stack">
+        <span class="nav-brand-title">Honore Tuyishime</span>
+        <span class="nav-brand-sub">ICT &bull; EDTECH &bull; SOFTWARE</span>
+      </span>
+    </a>
+    <div class="nav-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></div>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav-home">Home</a>
+      <a href="about.html" data-i18n="nav-about">About Me</a>
+      <a href="roles.html" data-i18n="nav-roles">Experience</a>
+      <a href="education.html" data-i18n="nav-edu">Education</a>
+      <a href="development.html" data-i18n="nav-dev">Skills</a>
+      <a href="projects.html" data-i18n="nav-proj">Projects</a>
+      <a href="cv.html" data-i18n="nav-cv">Achievements</a>
+      <a href="ministry.html" data-i18n="nav-min">Publications</a>
+      <a href="contact.html" data-i18n="nav-contact">Contact</a>
+    </div>
+    <div class="nav-accessibility">
+      <button id="acc-btn" class="acc-btn" title="Accessibility Settings" aria-label="Accessibility Settings">
+        <i class="fa-solid fa-universal-access"></i>
+      </button>
+      <div id="acc-dropdown" class="acc-dropdown">
+        <div class="acc-section">
+          <span class="acc-label" data-i18n="acc-language">Language / Langue</span>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en"><img src="https://flagcdn.com/h20/gb.png" alt="English" style="width:18px;" /> EN</button>
+            <button class="lang-btn" data-lang="fr"><img src="https://flagcdn.com/h20/fr.png" alt="Français" style="width:18px;" /> FR</button>
           </div>
-          
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-font-type">Font Type</span>
-            <select id="font-type-selector" class="font-selector">
-              <optgroup label="⭐ Top 10 for Portfolio">
-                <option value="Inter" selected>Inter</option>
-                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                <option value="Poppins">Poppins</option>
-                <option value="Manrope">Manrope</option>
-                <option value="Outfit">Outfit</option>
-                <option value="DM Sans">DM Sans</option>
-                <option value="Urbanist">Urbanist</option>
-                <option value="Montserrat">Montserrat</option>
-                <option value="Sora">Sora</option>
-                <option value="Lexend">Lexend</option>
-              </optgroup>
-              <optgroup label="Sans-Serif">
-                <option value="Roboto">Roboto</option>
-                <option value="Open Sans">Open Sans</option>
-                <option value="Lato">Lato</option>
-                <option value="Nunito">Nunito</option>
-                <option value="Work Sans">Work Sans</option>
-                <option value="Rubik">Rubik</option>
-                <option value="Mulish">Mulish</option>
-                <option value="Figtree">Figtree</option>
-                <option value="Raleway">Raleway</option>
-                <option value="Cabin">Cabin</option>
-                <option value="Quicksand">Quicksand</option>
-                <option value="Noto Sans">Noto Sans</option>
-                <option value="Assistant">Assistant</option>
-                <option value="Karla">Karla</option>
-                <option value="Public Sans">Public Sans</option>
-              </optgroup>
-              <optgroup label="Serif Fonts">
-                <option value="Merriweather">Merriweather</option>
-                <option value="Playfair Display">Playfair Display</option>
-                <option value="Lora">Lora</option>
-                <option value="Cormorant Garamond">Cormorant Garamond</option>
-                <option value="Libre Baskerville">Libre Baskerville</option>
-                <option value="Crimson Text">Crimson Text</option>
-                <option value="EB Garamond">EB Garamond</option>
-                <option value="Bitter">Bitter</option>
-                <option value="Spectral">Spectral</option>
-                <option value="Source Serif Pro">Source Serif Pro</option>
-              </optgroup>
-              <optgroup label="Monospace Fonts">
-                <option value="JetBrains Mono">JetBrains Mono</option>
-                <option value="Fira Code">Fira Code</option>
-                <option value="Source Code Pro">Source Code Pro</option>
-                <option value="IBM Plex Mono">IBM Plex Mono</option>
-                <option value="Space Mono">Space Mono</option>
-                <option value="Roboto Mono">Roboto Mono</option>
-                <option value="Inconsolata">Inconsolata</option>
-                <option value="Cousine">Cousine</option>
-                <option value="Ubuntu Mono">Ubuntu Mono</option>
-                <option value="Anonymous Pro">Anonymous Pro</option>
-              </optgroup>
-              <optgroup label="Display & Creative">
-                <option value="Bebas Neue">Bebas Neue</option>
-                <option value="Oswald">Oswald</option>
-                <option value="Anton">Anton</option>
-                <option value="Archivo Black">Archivo Black</option>
-                <option value="Barlow Condensed">Barlow Condensed</option>
-              </optgroup>
-            </select>
-          </div>
-
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-font-size">Font Size</span>
-            <div class="font-controls">
-              <button id="font-minus" class="font-size-btn" title="Decrease font size">-</button>
-              <span id="font-display" class="font-display">100%</span>
-              <button id="font-plus" class="font-size-btn" title="Increase font size">+</button>
-            </div>
-          </div>
-
-          <div class="acc-section">
-            <span class="acc-label" data-i18n="acc-reader">Screen Reader</span>
-            <label class="acc-toggle-container">
-              <div class="switch">
-                <input type="checkbox" id="screen-reader-toggle">
-                <span class="slider"></span>
-              </div>
-              <span data-i18n="acc-enable-tts">Enable Text-to-Speech</span>
-                                                                                                                    </label>
+        </div>
+        <div class="acc-section">
+          <span class="acc-label" data-i18n="acc-font-size">Font Size</span>
+          <div class="font-controls">
+            <button id="font-minus" class="font-size-btn" title="Decrease font size">-</button>
+            <span id="font-display" class="font-display">100%</span>
+            <button id="font-plus" class="font-size-btn" title="Increase font size">+</button>
           </div>
         </div>
       </div>
-    </nav><header class="compact">
-  </header>
+    </div>
+  </nav>
+
+  <header class="compact"></header>
 
   <main class="container" role="main">
     <section class="section" aria-labelledby="cv-title" style="margin-top: 1.5rem;">
-      <h2 id="cv-title" class="section-title">Professional CV & Credentials</h2>
+      <h2 id="cv-title" class="section-title">Interactive Professional CV &amp; Credentials</h2>
       <p class="section-subtitle">
-        Explore my teaching career, academic background, technical skills, and certified achievements. View or download verified documents below.
+        Explore my synchronized career timeline, qualifications, certifications, and projects — or download a print-ready A4 PDF generated directly from live database records.
       </p>
 
-      <!-- Profile Summary Section -->
-      <div class="card" style="margin-bottom: 2.5rem; border-top: 4px solid var(--green-medium);">
-        <h3>Executive Summary</h3>
-        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.8rem;">
-          Dedicated educator with expertise in Computer Science, Physics, and ICT integration. Passionate about transforming education in Rwanda through innovative technology. Serving as a STEM Teacher at Rukara Model School of Sciences and Mathematics, pursuing a Bachelor's degree in Computer Science and Physics Education at ULK Gisenyi Campus. Certified ICT trainer empowering 100+ teachers with digital literacy through PISQUARE/Edify partnership. Strong background in web development, educational technology, and pedagogical innovation.
-        </p>
-        
-        <div class="cv-quick-facts">
-          <div class="fact-item">
-            <span class="fact-label" data-i18n="cv-fact-name">Full Name</span>
-            <span class="fact-value">TUYISHIME Honore</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label" data-i18n="cv-fact-role">Current Role</span>
-            <span class="fact-value" data-i18n="hero-subtitle">STEM Teacher & ICT Trainer</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label" data-i18n="cv-fact-path">Academic Path</span>
-            <span class="fact-value">B.Ed in CS & Physics (ULK)</span>
-          </div>
-          <div class="fact-item">
-            <span class="fact-label" data-i18n="cv-fact-loc">Location</span>
-            <span class="fact-value">Nyagatare, Rwanda</span>
-          </div>
+      <div id="interactive-cv-root" aria-live="polite">
+        <div class="card" style="text-align:center;padding:3rem 1.5rem;">
+          <i class="fa-solid fa-spinner fa-spin fa-2x" style="color:#6ee7b7;margin-bottom:0.8rem;"></i>
+          <p style="margin:0;color:#cbd5e1;">Loading live Curriculum Vitae from database...</p>
         </div>
       </div>
-
-      <!-- Interactive Document Hub -->
-      <h3 data-i18n="cv-hub-title" style="margin-top: 3.5rem; margin-bottom: 1.5rem; color: var(--green-dark); font-size: 2rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Interactive Document Center</h3>
-      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-bottom: 3.5rem;">
-        
-        <!-- CV Card -->
-        <div class="card doc-card" style="border-top: 4px solid var(--brand-orange);">
-          <div>
-            <h3 data-i18n="nav-cv">Curriculum Vitae</h3>
-            <p data-i18n="cv-cv-desc">My full, up-to-date professional CV detailing work experience, academic history, skills, languages, publications, and references.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" target="_blank" title="Curriculum Vitae"><i class="fa-solid fa-eye"></i> <span data-i18n="btn-view">View CV</span></a>
-            <a href="../docs/Certicifacates/Honore curriculum vitae ORG.pdf" download="Honore curriculum vitae ORG.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> <span data-i18n="btn-download">Download</span></a>
-          </div>
-        </div>
-
-        <!-- A2 Diploma Card -->
-        <div class="card doc-card" style="border-top: 4px solid var(--accent-blue);">
-          <div>
-            <h3>A2 Teaching Diploma</h3>
-            <p>A2 Diploma in Teaching (Science and Mathematics Education - SME) from TTC Matimba, certifying fundamental pedagogical and academic competence.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Document/A2 TTC _SME_CERTIFICATE .pdf" target="_blank" title="A2 Teaching Diploma"><i class="fa-solid fa-eye"></i> View Diploma</a>
-            <a href="../docs/Document/A2 TTC _SME_CERTIFICATE .pdf" download="A2 TTC _SME_CERTIFICATE .pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- Certificate in Theology (PBC) Card -->
-        <div class="card doc-card" style="border-top: 4px solid var(--gold);">
-          <div>
-            <h3>Certificate in Theology (PBC)</h3>
-            <p>Certificate in Theology for the comprehensive 34-Course Theology Program from Promise Bible Centre (PBC) with a 90% aggregate score.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Certificate in Theology .pdf" target="_blank" title="Certificate in Theology"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Certificate in Theology .pdf" download="Certificate in Theology.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- CPD ITMS Certificate Card (UR-CE) -->
-        <div class="card doc-card" style="border-top: 4px solid #0284c7;">
-          <div>
-            <h3>CPD ITMS Certificate (UR-CE)</h3>
-            <p>Continuous Professional Development in Innovative Teaching Methodologies for Sciences (CPD ITMS) awarded by University of Rwanda - College of Education (UR-CE) in partnership with REB.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/CERTIFICATE URCE _ CPD ITMS .pdf" target="_blank" title="CPD ITMS Certificate"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/CERTIFICATE URCE _ CPD ITMS .pdf" download="CERTIFICATE URCE _ CPD ITMS.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- PTRP Certificate Card -->
-        <div class="card doc-card" style="border-top: 4px solid var(--green-medium);">
-          <div>
-            <h3>PTRP Certificate</h3>
-            <p>Certificate of Completion for the Primary Teaching Residency Program (PTRP) at TTC De La Salle Byumba, focusing on ICT, methodologies, and English. <a href='https://www.mineduc.gov.rw/news-detail/primary-teacher-residency-pilot-program-for-ttcs-launched' target='_blank' style='color: var(--green-medium); text-decoration: underline;'>Read more about PTRP</a></p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Document/PTR P Certificate .pdf" target="_blank" title="PTRP Certificate"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Document/PTR P Certificate .pdf" download="PTRP Certificate.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- Microsoft Certified Educator Card -->
-        <div class="card doc-card" style="border-top: 4px solid #4f46e5;">
-          <div>
-            <h3>Microsoft Certified Educator</h3>
-            <p>Professional MCE certificate validating global technology literacy and capability to integrate ICT tools dynamically into the curriculum.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/240102_RECRUITMENT_2311140955_26_001.pdf" target="_blank" title="Microsoft Certified Educator"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/240102_RECRUITMENT_2311140955_26_001.pdf" download="Microsoft Certified Educator.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM AI Literacy Card -->
-        <div class="card doc-card" style="border-top: 4px solid #0f172a;">
-          <div>
-            <h3>IBM AI Literacy Credential</h3>
-            <p>SkillsBuild digital credential certificate validating foundation-level understanding, interaction, and ethical application of Artificial Intelligence.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Accepting the AI Literacy Digital Credential.pdf" target="_blank" title="IBM AI Literacy Certificate"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Accepting the AI Literacy Digital Credential.pdf" download="IBM AI Literacy Certificate.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- AI Impact Policy Certificate Card -->
-        <div class="card doc-card" style="border-top: 4px solid #db2777;">
-          <div>
-            <h3>AI Impact Policy & Other Certs</h3>
-            <p>Additional professional development training documents and certifications in modern AI impact, teaching, and prompt engineering.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/260108_RECRUITMENT_2311140955_26_001.pdf" target="_blank" title="AI Impact & Training Cert"><i class="fa-solid fa-eye"></i> View Document</a>
-            <a href="../docs/Certicifacates/260108_RECRUITMENT_2311140955_26_001.pdf" download="AI Impact & Training Cert.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- One Million Prompts Card -->
-        <div class="card doc-card" style="border-top: 4px solid #f97316;">
-          <div>
-            <h3>One Million Prompts</h3>
-            <p>Specialized AI Prompting certificate validating mastery in advanced prompt engineering and interactions.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/260110_RECRUITMENT_2311140955_26_001.pdf" target="_blank" title="One Million Prompts"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/260110_RECRUITMENT_2311140955_26_001.pdf" download="One Million Prompts.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM Intro to AI Card -->
-        <div class="card doc-card" style="border-top: 4px solid #64748b;">
-          <div>
-            <h3>Intro to AI (IBM)</h3>
-            <p>Foundation-level certificate on Artificial Intelligence concepts, logic, and basic principles.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Introduction to Artificial Intelligence.pdf" target="_blank" title="Intro to AI"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Introduction to Artificial Intelligence.pdf" download="Intro to AI.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM Exploring AI Card -->
-        <div class="card doc-card" style="border-top: 4px solid #f97316;">
-          <div>
-            <h3>Exploring AI (IBM)</h3>
-            <p>Intermediate certification in Exploring Artificial Intelligence and its real-world implications.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Exploring Artificial Intelligence.pdf" target="_blank" title="Exploring AI"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Exploring Artificial Intelligence.pdf" download="Exploring AI.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM Interacting with AI Card -->
-        <div class="card doc-card" style="border-top: 4px solid #f97316;">
-          <div>
-            <h3>Interacting with AI (IBM)</h3>
-            <p>Advanced practical module validating hands-on skills in interacting effectively with AI platforms.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Interacting with AI.pdf" target="_blank" title="Interacting with AI"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Interacting with AI.pdf" download="Interacting with AI.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM SkillsBuild Base Card -->
-        <div class="card doc-card" style="border-top: 4px solid #334155;">
-          <div>
-            <h3>SkillsBuild Base</h3>
-            <p>Professional ID and foundation certificate from IBM SkillsBuild validating basic digital capabilities.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild.pdf" target="_blank" title="SkillsBuild Base"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild.pdf" download="SkillsBuild Base.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- IBM SkillsBuild Credly ID Card -->
-        <div class="card doc-card" style="border-top: 4px solid #334155;">
-          <div>
-            <h3>SkillsBuild Credly ID</h3>
-            <p>Credential identity verification certificate for the IBM SkillsBuild platform via Credly.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Create a Credly account.pdf" target="_blank" title="SkillsBuild ID"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Completion Certificate _ SkillsBuild_Create a Credly account.pdf" download="SkillsBuild ID.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-
-        <!-- Day of AI Rwanda Card -->
-        <div class="card doc-card" style="border-top: 4px solid #0ea5e9;">
-          <div>
-            <h3>Day of AI Rwanda</h3>
-            <p>Certificate of participation and completion for the Day of AI Rwanda initiative, showcasing commitment to AI education.</p>
-          </div>
-          <div class="doc-card-actions">
-            <a class="btn btn-view btn-view" href="../docs/Certicifacates/Honore_TUYISHIME_FAP5HA_Certificate (1).pdf" target="_blank" title="Day of AI Rwanda"><i class="fa-solid fa-eye"></i> View Certificate</a>
-            <a href="../docs/Certicifacates/Honore_TUYISHIME_FAP5HA_Certificate (1).pdf" download="Day of AI Rwanda.pdf" class="btn btn-download"><i class="fa-solid fa-download"></i> Download</a>
-          </div>
-        </div>
-      </div>
-
-            <!-- AI & Digital Micro-Credentials Gallery -->
-      <h3 style='margin-top: 4rem; margin-bottom: 2rem; color: var(--green-dark); font-size: 2rem; border-left: 5px solid var(--accent-blue); padding-left: 1rem;'>AI & Digital Micro-Credentials Gallery</h3>
-      <div class='card' style='background: linear-gradient(to bottom right, #f8fafc, #f1f5f9); padding: 2rem; margin-bottom: 4rem;'>
-        <p style='margin-bottom: 2rem; color: var(--muted);'>A gallery of specialized certifications from IBM SkillsBuild, Microsoft, and other leading technology institutions, validating my expertise in Artificial Intelligence and Digital Literacy.</p>
-        <div style='display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;'>
-          
-          <div class='card' style='padding: 1.5rem; text-align: center; border-radius: 0; border: 1px solid #e2e8f0; background: #fff;'>
-            <div style='font-size: 3rem; color: #0f172a; margin-bottom: 1rem;'><i class='fa-solid fa-microchip'></i></div>
-            <h4 style='font-size: 1.1rem; margin-bottom: 0.5rem;'>AI Literacy Digital Credential</h4>
-            <p style='font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem;'>IBM SkillsBuild - Professional validation of AI fundamentals and ethics.</p>
-            <div style='display: flex; gap: 0.5rem; justify-content: center;'>
-              <button class='btn btn-outline preview-btn' data-file='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Accepting the AI Literacy Digital Credential.pdf' data-title='AI Literacy' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>View</button>
-              <a href='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Accepting the AI Literacy Digital Credential.pdf' download class='btn btn-download' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>Download</a>
-            </div>
-          </div>
-
-          <div class='card' style='padding: 1.5rem; text-align: center; border-radius: 0; border: 1px solid #e2e8f0; background: #fff;'>
-            <div style='font-size: 3rem; color: #4f46e5; margin-bottom: 1rem;'><i class='fa-solid fa-graduation-cap'></i></div>
-            <h4 style='font-size: 1.1rem; margin-bottom: 0.5rem;'>Exploring AI</h4>
-            <p style='font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem;'>IBM SkillsBuild - Intermediate certification in AI implications.</p>
-            <div style='display: flex; gap: 0.5rem; justify-content: center;'>
-              <button class='btn btn-outline preview-btn' data-file='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Exploring Artificial Intelligence.pdf' data-title='Exploring AI' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>View</button>
-              <a href='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Exploring Artificial Intelligence.pdf' download class='btn btn-download' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>Download</a>
-            </div>
-          </div>
-
-          <div class='card' style='padding: 1.5rem; text-align: center; border-radius: 0; border: 1px solid #e2e8f0; background: #fff;'>
-            <div style='font-size: 3rem; color: #0ea5e9; margin-bottom: 1rem;'><i class='fa-solid fa-robot'></i></div>
-            <h4 style='font-size: 1.1rem; margin-bottom: 0.5rem;'>Interacting with AI</h4>
-            <p style='font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem;'>IBM SkillsBuild - Advanced module in practical AI interaction.</p>
-            <div style='display: flex; gap: 0.5rem; justify-content: center;'>
-              <button class='btn btn-outline preview-btn' data-file='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Interacting with AI.pdf' data-title='Interacting with AI' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>View</button>
-              <a href='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Interacting with AI.pdf' download class='btn btn-download' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>Download</a>
-            </div>
-          </div>
-
-          <div class='card' style='padding: 1.5rem; text-align: center; border-radius: 0; border: 1px solid #e2e8f0; background: #fff;'>
-            <div style='font-size: 3rem; color: #f97316; margin-bottom: 1rem;'><i class='fa-solid fa-brain'></i></div>
-            <h4 style='font-size: 1.1rem; margin-bottom: 0.5rem;'>Introduction to AI</h4>
-            <p style='font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem;'>IBM SkillsBuild - Foundation AI concepts and principles.</p>
-            <div style='display: flex; gap: 0.5rem; justify-content: center;'>
-              <button class='btn btn-outline preview-btn' data-file='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Introduction to Artificial Intelligence.pdf' data-title='Intro to AI' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>View</button>
-              <a href='../docs/Certicifacates/Completion Certificate _ SkillsBuild_Introduction to Artificial Intelligence.pdf' download class='btn btn-download' style='padding: 0.4rem 0.8rem; font-size: 0.8rem;'>Download</a>
-            </div>
-          </div>
-
-        </div>
-      </div><!-- Experience & Skills Grids -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; margin-bottom: 3.5rem;">
-        
-        <!-- Experience Column -->
-        <div>
-          <h3 style="margin-bottom: 1.5rem; color: var(--green-dark); font-size: 1.8rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Work Experience</h3>
-          <div class="role-list">
-            
-            <div class="role-item">
-              <h4>STEM Teacher</h4>
-              <div class="role-meta">Rukara Model School of Sciences and Mathematics | Sept 2024 - Present</div>
-              <p>Teaching STEM subjects and mentoring students. Facilitating Continuous Professional Development (CPD) programs for technology integration at Rwanda's leading education institution.</p>
-              <div class="cv-visual-impact" style="margin-top: 1.5rem; border-radius: 15px; overflow: hidden; border: 1px solid #e2e8f0;">
-                <div style="background: var(--green-dark); color: white; padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.9rem;">
-                  <i class="fa-solid fa-chalkboard-user"></i> Meet Honore in the Classroom
-                </div>
-                <img src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore in the classroom" style="width: 100%; height: 300px; object-fit: cover;">
-              </div>
-            </div><div class="role-item"><h4>ICT Trainer</h4>
-              <div class="role-meta">PISQUARE (Partnership in ICT) - Facilitated by Edify | Nov 2025 - Present</div>
-              <p>Training primary school teachers and learners in digital literacy, online pedagogy, and seamless technology integration across private primary schools.</p>
-            </div>
-
-            <div class="role-item">
-              <h4>Resident Teacher</h4>
-              <div class="role-meta">GS Gacurabwenge | 2023 - 2024 (One Year)</div>
-              <p>Delivered standard curriculums for Mathematics, Science & Technology, languages, sports, and social studies during residency pilot program.</p>
-            </div>
-
-            <div class="role-item">
-              <h4>Teaching Intern</h4>
-              <div class="role-meta">GS Kagitumba | Oct - Dec 2022</div>
-              <p>Supported classroom teaching, assessment delivery, and lesson plan preparation for STEM classes.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skills Column -->
-        <div>
-          <h3 style="margin-bottom: 1.5rem; color: var(--green-dark); font-size: 1.8rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Skills Dashboard</h3>
-          <div class="card">
-            
-            <div class="skills-group">
-              <h4>Programming & Languages</h4>
-              <div class="skills-pills">
-                <span class="skill-pill">HTML5</span>
-                <span class="skill-pill">CSS3</span>
-                <span class="skill-pill">JavaScript</span>
-                <span class="skill-pill">PHP</span>
-                <span class="skill-pill">Laravel</span>
-                <span class="skill-pill">MySQL</span>
-                <span class="skill-pill">jQuery</span>
-                <span class="skill-pill">Scratch</span>
-                <span class="skill-pill">Turtle Art</span>
-              </div>
-            </div>
-
-            <div class="skills-group">
-              <h4>Educational Technology (EdTech)</h4>
-              <div class="skills-pills">
-                <span class="skill-pill">Google Classroom</span>
-                <span class="skill-pill">Microsoft Teams</span>
-                <span class="skill-pill">GeoGebra</span>
-                <span class="skill-pill">Kahoot</span>
-                <span class="skill-pill">Quizlet</span>
-                <span class="skill-pill">Khan Academy</span>
-                <span class="skill-pill">EduPuzzle</span>
-                <span class="skill-pill">Flip Grid</span>
-                <span class="skill-pill">Plickers</span>
-                <span class="skill-pill">Mentimeter</span>
-              </div>
-            </div>
-
-            <div class="skills-group">
-              <h4>Office Productivity</h4>
-              <div class="skills-pills">
-                <span class="skill-pill">Microsoft Word</span>
-                <span class="skill-pill">Microsoft Excel</span>
-                <span class="skill-pill">Microsoft PowerPoint</span>
-                <span class="skill-pill">Microsoft Access</span>
-                <span class="skill-pill">Google Docs</span>
-                <span class="skill-pill">Google Sheets</span>
-              </div>
-            </div>
-
-            <div class="skills-group">
-              <h4>Other Strengths</h4>
-              <div class="skills-pills">
-                <span class="skill-pill">XO Laptop Programming</span>
-                <span class="skill-pill">AI Tools for Teaching</span>
-                <span class="skill-pill">Video Production</span>
-                <span class="skill-pill">Design (Certificates/Flyers)</span>
-                <span class="skill-pill">Printing & Projection</span>
-                <span class="skill-pill">Cattle & Livestock Keeping</span>
-              </div>
-            </div>
-            
-            <div class="skills-group" style="margin-bottom: 0;">
-              <h4>Languages</h4>
-              <div class="skills-pills">
-                <span class="skill-pill">English (Excellent)</span>
-                <span class="skill-pill">Kinyarwanda (Native)</span>
-                <span class="skill-pill">French (Good)</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- Education & Qualifications Grid -->
-      <div style="margin-bottom: 3.5rem;">
-        <h3 style="margin-bottom: 1.5rem; color: var(--green-dark); font-size: 1.8rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Education & Qualifications</h3>
-        
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
-          
-          <!-- ULK -->
-          <div class="card" style="border-top: 4px solid var(--green-medium); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: var(--green-medium); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2024 - Present</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Bachelor of Education (CSP)</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">Kigali Independent University (ULK)</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">Acquiring advanced instruction in computer science pedagogy, physics, hardware operations, and educational leadership.</p>
-          </div>
-
-          <!-- PTRP -->
-          <div class="card" style="border-top: 4px solid var(--accent-orange); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: var(--accent-orange); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2023 - 2024</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Primary Teaching Residency Program</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">TTC De La Salle Byumba</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">A specialized residency pilot focusing on modern teaching methodologies, English language instruction, and educational technology application.</p>
-          </div>
-
-          <!-- A2 -->
-          <div class="card" style="border-top: 4px solid var(--accent-blue); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: var(--accent-blue); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2020 - 2023</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Advanced Level Secondary (A2)</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">TTC Matimba</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">Graduated with an A2 Diploma in Teaching, specializing in Science and Mathematics Education (SME).</p>
-          </div>
-
-          <!-- PBC -->
-          <div class="card" style="border-top: 4px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2024 (Completed)</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Certificate in Theology</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">Promise Bible Centre (PBC)</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem; margin-bottom: 1.2rem;">Completed a comprehensive 34-Course Theology Program encompassing Biblical Hermeneutics, Systematic Theology, and Pastoral Ministry with a 90% aggregate score.</p>
-            <div style="display: flex; gap: 0.8rem;">
-              <a class="btn btn-view btn-view" href="../docs/Certicifacates/Certificate in Theology .pdf" target="_blank" title="Certificate in Theology" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: var(--gold); color: var(--gold);">
-                 View
-              </a>
-              <a href="../docs/Certicifacates/Certificate in Theology .pdf" download="Certificate in Theology.pdf" class="btn btn-download" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; background: var(--gold); color: #fff;"><i class="fa-solid fa-download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- UR-CE CPD ITMS -->
-          <div class="card" style="border-top: 4px solid #0284c7; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: #0284c7; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2024 (Certified)</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">CPD ITMS Certificate</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">University of Rwanda - College of Education (UR-CE)</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem; margin-bottom: 1.2rem;">Continuous Professional Development in Innovative Teaching Methodologies for Sciences (ITMS) in collaboration with the Rwanda Basic Education Board (REB).</p>
-            <div style="display: flex; gap: 0.8rem;">
-              <a class="btn btn-view btn-view" href="../docs/Certicifacates/CERTIFICATE URCE _ CPD ITMS .pdf" target="_blank" title="CPD ITMS Certificate" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: #0284c7; color: #0284c7;">
-                 View
-              </a>
-              <a href="../docs/Certicifacates/CERTIFICATE URCE _ CPD ITMS .pdf" download="CERTIFICATE URCE _ CPD ITMS.pdf" class="btn btn-download" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; background: #0284c7; color: #fff;"><i class="fa-solid fa-download"></i> Download
-              </a>
-            </div>
-          </div>
-
-          <!-- AMCC -->
-          <div class="card" style="border-top: 4px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2024 - Present (Ongoing)</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Professional Theological Dev.</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">Africa Multination for Christ College</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">Pursuing international-standard studies in Christian Ethics, Missiology, Cross-Cultural Leadership, and Expository Preaching.</p>
-          </div>
-
-          <!-- O-Level -->
-          <div class="card" style="border-top: 4px solid #64748b; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: #64748b; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2017 - 2019</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Ordinary Level Secondary (O-Level)</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">GS Kagitumba</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">Completed general national secondary curriculum with distinction in sciences.</p>
-          </div>
-
-          <!-- Primary -->
-          <div class="card" style="border-top: 4px solid #94a3b8; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease;">
-            <div style="font-size: 0.85rem; color: #94a3b8; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px;">2011 - 2016</div>
-            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: var(--text-dark);">Primary Education Certificate</h4>
-            <p style="margin: 0 0 1rem 0; font-weight: 600; color: var(--text-dark); opacity: 0.8;">GS Kagitumba</p>
-            <p style="color: var(--muted); line-height: 1.5; font-size: 0.95rem;">Achieved primary school exit credentials.</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Professional Projects Highlights -->
-      <div style="margin-bottom: 3.5rem;">
-        <h3 style="margin-bottom: 1.5rem; color: var(--green-dark); font-size: 1.8rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Project Highlights</h3>
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-          <div class="card" style="border-top: 4px solid var(--accent-blue);">
-            <h3>Digital Lesson Plan</h3>
-            <p style="color: var(--muted); line-height: 1.6;">A web application designed to help educators structure, store, edit, and share detailed lesson plans matching school syllabus criteria.</p>
-            <div style="margin-top: 1.2rem;">
-              <a href="https://digital-lesson-plan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Launch Application</a>
-            </div>
-          </div>
-          <div class="card" style="border-top: 4px solid #ff0000;">
-            <h3>ICT Education Hub</h3>
-            <p style="color: var(--muted); line-height: 1.6;">A YouTube learning repository containing step-by-step videos, tech walkthroughs, and pedagogical instructions for teacher empowerment.</p>
-            <div style="margin-top: 1.2rem;">
-              <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Explore Channel</a>
-            </div>
-          </div>
-          <div class="card" style="border-top: 4px solid #4caf50;">
-            <h3>RMS Marks Information System (RMS MIS)</h3>
-            <p style="color: var(--muted); line-height: 1.6;">A comprehensive institutional web application for Rukara Model School featuring Examination Centre, Digital Library, Continuous Assessment, report cards generation, and analytics.</p>
-            <div style="margin-top: 1.2rem;">
-              <a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fa-solid fa-chart-line"></i> Launch Application</a>
-            </div>
-          </div>
-          <div class="card" style="border-top: 4px solid #8b5cf6;">
-            <h3>ICT Integration in Teaching (Video Demo)</h3>
-            <p style="color: var(--muted); line-height: 1.6;">Classroom demonstration showcasing practical integration of Information and Communication Technology (ICT) tools to enhance student engagement and STEM learning.</p>
-            <div style="margin-top: 1.2rem;">
-              <a href="https://www.youtube.com/watch?v=jv8X55ZbY-E" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fa-brands fa-youtube"></i> Watch Demonstration</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Reference Persons -->
-      <div style="margin-bottom: 1.5rem;">
-        <h3 style="margin-bottom: 1.5rem; color: var(--green-dark); font-size: 1.8rem; border-left: 5px solid var(--green-medium); padding-left: 1rem;">Professional References</h3>
-        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-          
-          <div class="card" style="padding: 1.8rem;">
-            <h4 style="margin-top: 0; font-size: 1.2rem; color: var(--green-dark);">Br. BIZIYAREMYE Ferdinand</h4>
-            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: var(--green-medium); font-weight: bold;">Coordinator of PTRP</p>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">TTC De La Salle Byumba</p>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-phone"></i>  <a href="tel:+250789139618" style="color: var(--muted);">+250 789 139 618</a></p>
-          </div>
-
-          <div class="card" style="padding: 1.8rem;">
-            <h4 style="margin-top: 0; font-size: 1.2rem; color: var(--green-dark);">Dr. Barnabas Muyengwa</h4>
-            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: var(--green-medium); font-weight: bold;">Principal</p>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">Rukara Model School of Sciences & Maths</p>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-phone"></i>  <a href="tel:+250792045452" style="color: var(--muted);">+250 792 045 452</a></p>
-          </div>
-
-          <div class="card" style="padding: 1.8rem;">
-            <h4 style="margin-top: 0; font-size: 1.2rem; color: var(--green-dark);">Erick Iyamuremyi</h4>
-            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: var(--green-medium); font-weight: bold;">Head of PISQUARE & DOS</p>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">Rukara Model School</p>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-phone"></i>  <a href="tel:+250788244491" style="color: var(--muted);">+250 788 244 491</a></p>
-          </div>
-
-          <div class="card" style="padding: 1.8rem;">
-            <h4 style="margin-top: 0; font-size: 1.2rem; color: var(--green-dark);">MURWANYI Isaie</h4>
-            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: var(--green-medium); font-weight: bold;">Principal</p>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">TTC Matimba</p>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-phone"></i>  <a href="tel:+250785368119" style="color: var(--muted);">+250 785 368 119</a></p>
-          </div>
-
-          <div class="card" style="padding: 1.8rem;">
-            <h4 style="margin-top: 0; font-size: 1.2rem; color: var(--green-dark);">MANIRIHO Eldad Willy</h4>
-            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: var(--green-medium); font-weight: bold;">Director of Studies</p>
-            <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">GS Kagitumba</p>
-            <p style="margin-top: 0.8rem; font-size: 0.9rem; font-weight: bold;"><i class="fa-solid fa-phone"></i>  <a href="tel:+250782463210" style="color: var(--muted);">+250 782 463 210</a></p>
-          </div>
-
-        </div>
-      </div>
-
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid-4">
-        
-        <!-- Col 1: Brand -->
-        <div class="footer-col">
-          <div class="brand-header">
-             <div class="footer-logo-zoom" aria-label="Tuyishime Honore"></div>
-             <div>
-               <h2>Tuyishime Honore</h2>
-               <span class="brand-sub">Educator • Innovator • Leader</span>
-             </div>
-          </div>
-          <p class="brand-desc" data-i18n="footer-brand-desc">Honore is a dedicated developer, teacher, ICT professional, student of Computer Science and Physics Education and Theology, discipleship mentor, and servant of God , who received salvation by God’s grace, not by works. He is passionate about transforming education through technology, empowering communities, and fulfilling Acts 1:8 and Matthew 28:19 through evangelism, discipleship, teaching, and Christ-centered service.</p>
-          <div class="footer-socials-square">
-             <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-             <a href="https://x.com/THonore78575" aria-label="Twitter X" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-             <a href="https://www.youtube.com/@tuyishimehonore9611" aria-label="YouTube" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-             <a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" aria-label="WhatsApp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-             <a href="https://github.com/honore63" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <div class="footer-top-bar">
+        <div class="brand-header">
+          <div class="footer-logo-zoom" aria-label="Honore Tuyishime"></div>
+          <div>
+            <h2>Honore Tuyishime</h2>
+            <span class="brand-sub">ICT Teacher &amp; IT Manager &bull; Full-Stack Developer &bull; EdTech Innovator</span>
           </div>
         </div>
-
-        <!-- Col 2: Quick Links -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-links">Quick Links</h3>
-          <ul class="clean-links">
-            <li><a href="index.html" data-i18n="nav-home">Home</a></li>
-            <li><a href="about.html" data-i18n="nav-about">About Honore</a></li>
-            <li><a href="education.html" data-i18n="nav-edu">Academic Path</a></li>
-            <li><a href="cv.html" data-i18n="nav-cv">Curriculum Vitae</a></li>
-            <li><a href="ministry.html" data-i18n="nav-min">Christian Ministry</a></li>
-            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
-
-            <li><a href="https://whatsapp.com/channel/0029Vb8NbJZ3AzNOPKJiLX3O" target="_blank" style="color: #25D366; font-weight: 700; margin-top: 0.5rem;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</a></li>
-          </ul>
+        <div class="footer-top-actions">
+          <a href="/api/cv/pdf" download="Honore_Tuyishime_Professional_CV.pdf" class="btn btn-outline"><i class="fa-solid fa-download"></i> Download CV PDF</a>
+          <a href="contact.html" class="btn"><i class="fa-solid fa-paper-plane"></i> Let&apos;s Connect</a>
         </div>
-
-        <!-- Col 3: Professional Experience -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-roles">Professional Roles</h3>
-          <ul class="clean-links">
-            <li><a href="roles.html" data-i18n="nav-roles">STEM Educator</a></li>
-            <li><a href="roles.html">ICT Training Lead</a></li>
-            <li><a href="development.html">Web Development</a></li>
-            <li><a href="ministry.html">Spiritual Ministry</a></li>
-            <li><a href="roles.html">EdTech Consultant</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Contact -->
-        <div class="footer-col">
-          <h3 data-i18n="footer-contact">Get In Touch</h3>
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-            <div class="contact-text">
-              <span>Call Me</span>
-              <a href="tel:+250791684429" style="color: #fff; text-decoration: none;"><strong>+250 791 684 429</strong></a>
-            </div>
-          </div>
-          
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div class="contact-text">
-              <span>Email Me</span>
-              <a href="mailto:tuyishimehonore63@gmail.com" style="color: #fff; text-decoration: none;"><strong>tuyishimehonore63@gmail.com</strong></a>
-            </div>
-          </div>
-
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
-            <div class="contact-text">
-              <span>My GitHub</span>
-              <a href="https://github.com/honore63" target="_blank" style="color: #fff; text-decoration: none;"><strong>@honore63</strong></a>
-            </div>
-          </div>
-
-          <div class="contact-block">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div class="contact-text">
-              <span>My Location</span>
-              <strong>Nyagatare, Rwanda</strong>
-              <small>Eastern Province</small>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- FAQ Section -->
-      <div class="footer-faq">
-        <h3 data-i18n="footer-faq-title">Frequently Asked Questions</h3>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <h4 data-i18n="faq-q1">How can I contact Honore for ICT training?</h4>
-            <p data-i18n="faq-a1">You can reach out via the <a href="contact.html">Contact Page</a> or via email directly at tuyishimehonore63@gmail.com.</p>
+      <div class="footer-grid-4">
+        <div class="footer-col">
+          <h3>About Honore</h3>
+          <p class="brand-desc" data-i18n="footer-brand-desc">Honore Tuyishime is an ICT Teacher &amp; IT Manager at Excel International Academy, full-stack developer, STEM educator, ICT trainer, student of Computer Science and Physics Education and Theology, and servant of God dedicated to transforming education through technology.</p>
+          <div class="footer-socials-square">
+            <a href="https://www.linkedin.com/in/tuyishime-honore-212bb62a5" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://x.com/THonore78575" aria-label="X Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/honore63" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.youtube.com/@TuyishimeHonore-qt9hd" aria-label="ICT YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
           </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q2">Where can I find Honore's latest projects?</h4>
-            <p data-i18n="faq-a2">All active projects, including the Digital Lesson Plan and ICT Hub, are showcased in the <a href="projects.html">Projects Showcase</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer-links">Navigation</h3>
+          <ul class="clean-links">
+            <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav-about">About Me</a></li>
+            <li><a href="roles.html" data-i18n="nav-roles">Experience</a></li>
+            <li><a href="education.html" data-i18n="nav-edu">Education</a></li>
+            <li><a href="development.html" data-i18n="nav-dev">Skills</a></li>
+            <li><a href="projects.html" data-i18n="nav-proj">Projects</a></li>
+            <li><a href="contact.html" data-i18n="nav-contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Featured Projects</h3>
+          <ul class="clean-links">
+            <li><a href="https://www.excelinternationalacademy.ac.rw/" target="_blank" rel="noopener noreferrer">Excel International Academy</a></li>
+            <li><a href="https://rexcel-eport-system.vercel.app/" target="_blank" rel="noopener noreferrer">EIA Report System</a></li>
+            <li><a href="https://rukaramodelschool-mms.vercel.app/" target="_blank" rel="noopener noreferrer">RMS MIS Portal</a></li>
+            <li><a href="https://digitallessonplan.vercel.app/" target="_blank" rel="noopener noreferrer">Digital Lesson Plan</a></li>
+            <li><a href="https://21cta.nexastack.net/" target="_blank" rel="noopener noreferrer">21st Century Teacher Assist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 data-i18n="footer-contact">Direct Contact</h3>
+          <div class="contact-block">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-text"><span>Phone</span><a href="tel:+250791684429" data-cms-phone style="color:#fff;"><strong>+250 791 684 429</strong></a></div>
           </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q3">Is Honore available for professional consultations?</h4>
-            <p data-i18n="faq-a3">Yes, Honore provides consultations on EdTech and school digitization. Connect with him through the <i class="fa-brands fa-whatsapp"></i> WhatsApp Channel.</p>
-          </div>
-          <div class="faq-item">
-            <h4 data-i18n="faq-q4">Where can I watch Honore's preaching and homiletics lessons?</h4>
-            <p data-i18n="faq-a4">You can reach out to Honore and watch his homiletics lessons and preaching at Promise Bible Center (PBC) on this <a href="https://youtu.be/9FSDNYlUieU?si=j-H62Ybqfr5esCMJ" target="_blank">YouTube link</a>.</p>
+          <div class="contact-block">
+            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-text"><span>Email</span><a href="mailto:tuyishimehonore63@gmail.com" data-cms-email style="color:#fff;"><strong>tuyishimehonore63@gmail.com</strong></a></div>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Tuyishime Honore. All rights reserved. | Transforming Education &amp; Lives in Rwanda</p>
+        <p id="cms-footer-copyright">&copy; 2026 Honore Tuyishime. All rights reserved. &bull; <a href="/admin" style="color:#6ee7b7;">Admin Portal</a></p>
+        <button type="button" class="footer-back-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"><i class="fa-solid fa-arrow-up"></i> Back to Top</button>
       </div>
     </div>
   </footer>
 
-  <div id="ai-widget" class="ai-widget collapsed" aria-label="AI chat assistant">
-    <button id="ai-toggle" class="ai-toggle" type="button" aria-expanded="false" aria-label="Chat with Honore" title="Click to open the chat">Chat with Honore</button>
-    <div class="ai-panel" role="dialog" aria-label="AI chat">
-      <div class="ai-header">
-        <div class="ai-profile">
-          <img class="ai-avatar" src="assets/images/WhatsApp%20Image%202026-10-12%20at%205.53.36%20PM.jpeg" alt="Honore" />
-          <div>
-            <div class="ai-name">Honore</div>
-            <div class="ai-status">Live chart</div>
-          </div>
-        </div>
-        <button id="ai-close" class="ai-close" type="button" aria-label="Close">&times;</button>
+  <!-- Certificate / Credential Lightbox Modal -->
+  <div id="cv-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Document Preview</h3>
+        <button id="modal-close" class="modal-close" aria-label="Close modal">&times;</button>
       </div>
-      <div class="ai-live" aria-label="Live status">
-        <span class="ai-bar"></span>
-        <span class="ai-bar"></span>
-        <span class="ai-bar"></span>
-      </div>
-      <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
-      <div class="prompt-container">
-        <form id="ai-form" class="prompt-box">
-          <textarea id="ai-input" class="prompt-input" placeholder="Hi! I'm Honore's AI assistant. Ask me anything about my work." required></textarea>
-          <div class="prompt-toolbar">
-            <div class="prompt-toolbar-left">
-              <label class="prompt-tool-btn" title="Upload a document">
-                <input type="file" id="ai-file" accept=".txt,.pdf" style="display:none;" />
-                <i class="fa-solid fa-plus"></i>
-              </label>
-              <span class="prompt-tool-btn"><i class="fa-solid fa-bolt"></i> Fast</span>
-              <span class="prompt-tool-btn"><i class="fa-solid fa-angle-up"></i> Gemini</span>
-            </div>
-            <div class="prompt-toolbar-right">
-              <button type="button" class="prompt-tool-btn" title="Voice input"><i class="fa-solid fa-microphone"></i></button>
-              <button type="submit" class="prompt-send-btn" title="Send"><i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-          </div>
-        </form>
-        <div id="ai-file-status" class="ai-file-status"></div>
+      <div class="modal-body">
+        <iframe id="modal-iframe" src="" title="Document Preview"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- PDF.js for AI Document Analysis -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- Supabase CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Supabase Client Initialization -->
-  <script src="../database/supabaseClient.js"></script>
-  <script src="assets/js/script.js?v=1.1"></script>
-
-  <!-- Inline script for interactive document previewer -->
-  
-  <!-- Reusable Modal for Document Previews -->
-  <div id='cv-modal' class='modal' role='dialog' aria-modal='true' aria-labelledby='modal-title' style='display: none;'>
-    <div class='modal-content'>
-      <div class='modal-header'>
-        <h3 id='modal-title'>Document Preview</h3>
-        <button id='modal-close' class='modal-close' aria-label='Close modal'>&times;</button>
-      </div>
-      <div class='modal-body'>
-        <iframe id='modal-iframe' src='' title='Document Preview'></iframe>
-      </div>
-    </div>
-  </div>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-      const navLinks = document.querySelectorAll('.nav-links a');
-      navLinks.forEach(link => {
-        if (link.getAttribute('href') === currentPage) {
-          link.classList.add('active');
-        }
-      });
-    });
-  </script>
+  <script src="assets/js/script.js?v=2.0"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
