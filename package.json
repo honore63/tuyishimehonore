@@ -10,7 +10,8 @@
     "build:database": "esbuild src/database/neonClient.ts --bundle --platform=node --packages=external --format=cjs --outfile=database/neonClient.js",
     "build:backend": "esbuild src/backend/server.ts --bundle --platform=node --packages=external --format=cjs --outfile=backend/server.js",
     "build:preview": "esbuild src/backend/previewServer.ts --bundle --platform=node --packages=external --format=cjs --outfile=backend/previewServer.js",
-    "build": "npm run typecheck && npm run build:frontend && npm run build:admin && npm run build:database && npm run build:backend && npm run build:preview",
+    "build:public": "node scripts/buildPublicDir.cjs",
+    "build": "npm run typecheck && npm run build:frontend && npm run build:admin && npm run build:database && npm run build:backend && npm run build:preview && npm run build:public",
     "preview": "node backend/previewServer.js",
     "start": "node backend/server.js",
     "dev": "esbuild src/frontend/main.ts --bundle --format=iife --target=es2020 --sourcemap --watch --outfile=frontend/assets/js/script.js"

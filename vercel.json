@@ -1,7 +1,8 @@
 {
+  "outputDirectory": "public",
   "functions": {
     "api/cv/pdf.ts": {
-      "includeFiles": "frontend/assets/{fonts,images,uploads}/**"
+      "includeFiles": "frontend/assets/**"
     }
   },
   "rewrites": [
@@ -18,7 +19,6 @@
     { "source": "/admin/login", "destination": "/frontend/admin.html" },
     { "source": "/assets/(.*)", "destination": "/frontend/assets/$1" },
     { "source": "/docs/(.*)", "destination": "/docs/$1" },
-    { "source": "/database/(.*)", "destination": "/database/$1" },
     { "source": "/about.html", "destination": "/frontend/about.html" },
     { "source": "/roles.html", "destination": "/frontend/roles.html" },
     { "source": "/development.html", "destination": "/frontend/development.html" },
