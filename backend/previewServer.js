@@ -2318,6 +2318,7 @@ function isAiRateLimited(ip) {
   return false;
 }
 function getActiveAiProvider() {
+  if (process.env.OPENROUTER_API_KEY?.trim()) return "openrouter";
   if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
   if (process.env.OPENAI_API_KEY?.trim()) return "openai";
   if (process.env.GROQ_API_KEY?.trim()) return "groq";
@@ -2404,14 +2405,15 @@ async function callGemini(systemPrompt, history) {
   }
   throw lastErr;
 }
-async function callOpenAiCompatible(endpoint, apiKey, model, systemPrompt, history) {
+async function callOpenAiCompatible(endpoint, apiKey, model, systemPrompt, history, extraHeaders = {}) {
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
+      Authorization: `Bearer ${apiKey}`,
+      ...extraHeaders
     },
-    signal: AbortSignal.timeout(15e3),
+    signal: AbortSignal.timeout(18e3),
     body: JSON.stringify({
       model,
       temperature: 0.45,
@@ -2480,7 +2482,7 @@ async function handleAiChat(req, res) {
       configured: false,
       provider: "none",
       code: "AI_NOT_CONFIGURED",
-      error: "Live AI assistant API is not yet configured on the server (set GEMINI_API_KEY, OPENAI_API_KEY, or GROQ_API_KEY)."
+      error: "Live AI assistant API is not yet configured on the server (set OPENROUTER_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY, or GROQ_API_KEY)."
     });
     return;
   }
@@ -2506,7 +2508,33 @@ VISITOR UPLOADED DOCUMENT EXCERPT:
 ${documentContext}` : ""
     ].filter(Boolean).join("\n");
     let reply = "";
-    if (provider === "gemini") {
+    if (provider === "openrouter") {
+      const orKey = String(process.env.OPENROUTER_API_KEY).trim();
+      const preferredModel = process.env.OPENROUTER_MODEL?.trim() || "openai/gpt-4o-mini";
+      const candidateModels = Array.from(/* @__PURE__ */ new Set([preferredModel, "openai/gpt-4o-mini", "meta-llama/llama-3.3-70b-instruct"]));
+      let lastOrErr;
+      for (const model of candidateModels) {
+        try {
+          reply = await callOpenAiCompatible(
+            "https://openrouter.ai/api/v1/chat/completions",
+            orKey,
+            model,
+            fullSystemPrompt,
+            cleanHistory,
+            {
+              "HTTP-Referer": "https://github.com/honore63/tuyishimehonore",
+              "X-Title": "Honore Tuyishime Portfolio"
+            }
+          );
+          if (reply) break;
+        } catch (orErr) {
+          lastOrErr = orErr;
+        }
+      }
+      if (!reply) {
+        throw lastOrErr || new Error("OpenRouter request failed.");
+      }
+    } else if (provider === "gemini") {
       reply = await callGemini(fullSystemPrompt, cleanHistory);
     } else if (provider === "openai") {
       reply = await callOpenAiCompatible(

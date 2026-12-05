@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import { getCvData, getPublicPortfolioData } from '../database/cmsRepository';
 import { readJsonBody, sendJson, setCorsHeaders, str } from './httpUtils';
 
-export type AiProviderName = 'gemini' | 'openai' | 'groq' | 'none';
+export type AiProviderName = 'openrouter' | 'gemini' | 'openai' | 'groq' | 'none';
 
 interface ChatTurn {
   role: 'user' | 'assistant';
@@ -34,6 +34,7 @@ function isAiRateLimited(ip: string): boolean {
 }
 
 export function getActiveAiProvider(): AiProviderName {
+  if (process.env.OPENROUTER_API_KEY?.trim()) return 'openrouter';
   if (process.env.GEMINI_API_KEY?.trim()) return 'gemini';
   if (process.env.OPENAI_API_KEY?.trim()) return 'openai';
   if (process.env.GROQ_API_KEY?.trim()) return 'groq';
@@ -155,15 +156,17 @@ async function callOpenAiCompatible(
   apiKey: string,
   model: string,
   systemPrompt: string,
-  history: ChatTurn[]
+  history: ChatTurn[],
+  extraHeaders: Record<string, string> = {}
 ): Promise<string> {
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`
+      Authorization: `Bearer ${apiKey}`,
+      ...extraHeaders
     },
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(18_000),
     body: JSON.stringify({
       model,
       temperature: 0.45,
@@ -249,7 +252,7 @@ export async function handleAiChat(
       provider: 'none',
       code: 'AI_NOT_CONFIGURED',
       error:
-        'Live AI assistant API is not yet configured on the server (set GEMINI_API_KEY, OPENAI_API_KEY, or GROQ_API_KEY).'
+        'Live AI assistant API is not yet configured on the server (set OPENROUTER_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY, or GROQ_API_KEY).'
     });
     return;
   }
@@ -282,7 +285,33 @@ export async function handleAiChat(
       .join('\n');
 
     let reply = '';
-    if (provider === 'gemini') {
+    if (provider === 'openrouter') {
+      const orKey = String(process.env.OPENROUTER_API_KEY).trim();
+      const preferredModel = process.env.OPENROUTER_MODEL?.trim() || 'openai/gpt-4o-mini';
+      const candidateModels = Array.from(new Set([preferredModel, 'openai/gpt-4o-mini', 'meta-llama/llama-3.3-70b-instruct']));
+      let lastOrErr: unknown;
+      for (const model of candidateModels) {
+        try {
+          reply = await callOpenAiCompatible(
+            'https://openrouter.ai/api/v1/chat/completions',
+            orKey,
+            model,
+            fullSystemPrompt,
+            cleanHistory,
+            {
+              'HTTP-Referer': 'https://github.com/honore63/tuyishimehonore',
+              'X-Title': 'Honore Tuyishime Portfolio'
+            }
+          );
+          if (reply) break;
+        } catch (orErr) {
+          lastOrErr = orErr;
+        }
+      }
+      if (!reply) {
+        throw lastOrErr || new Error('OpenRouter request failed.');
+      }
+    } else if (provider === 'gemini') {
       reply = await callGemini(fullSystemPrompt, cleanHistory);
     } else if (provider === 'openai') {
       reply = await callOpenAiCompatible(
