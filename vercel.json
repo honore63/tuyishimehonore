@@ -2,7 +2,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/cv/pdf.ts": {
-      "includeFiles": "{frontend/assets/**,node_modules/pdfkit/js/pdfkit.node.mjs}"
+      "includeFiles": "{frontend/assets/**,node_modules/pdfkit/**,node_modules/fontkit/**,node_modules/png-js/**,node_modules/linebreak/**,node_modules/fflate/**,node_modules/@noble/**}"
     }
   },
   "rewrites": [
