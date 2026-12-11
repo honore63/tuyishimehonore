@@ -195,7 +195,12 @@ function drawPageBackdrop(doc, palette, isFirstPage) {
 async function generateCvPdfBuffer(data) {
   const palette = PALETTES[data.cv.pdfTemplate] || PALETTES.executive;
   const photoBuffer = await loadPhotoBuffer(data.cv.photoUrl || data.profile.profile_image_url);
-  const { default: PdfDocCtor } = await dynamicImport("pdfkit");
+  const pdfkitEsmUrl = (0, import_url.pathToFileURL)(
+    import_path2.default.join(import_path2.default.dirname(require.resolve("pdfkit")), "pdfkit.node.mjs")
+  ).href;
+  const { default: PdfDocCtor } = await dynamicImport(
+    pdfkitEsmUrl
+  );
   const doc = new PdfDocCtor({
     size: "A4",
     margin: 0,
@@ -696,12 +701,13 @@ async function generateCvPdfBuffer(data) {
     doc.on("error", reject);
   });
 }
-var import_fs2, import_path2, dynamicImport, PALETTES, A4_W, A4_H, SPLIT_X, SIDE_LEFT, SIDE_W, MAIN_LEFT, MAIN_RIGHT, MAIN_W, RIGHT_BOTTOM_LIMIT, SIDE_BOTTOM_LIMIT;
+var import_fs2, import_path2, import_url, dynamicImport, PALETTES, A4_W, A4_H, SPLIT_X, SIDE_LEFT, SIDE_W, MAIN_LEFT, MAIN_RIGHT, MAIN_W, RIGHT_BOTTOM_LIMIT, SIDE_BOTTOM_LIMIT;
 var init_cvPdfGenerator = __esm({
   "src/backend/cvPdfGenerator.ts"() {
     "use strict";
     import_fs2 = __toESM(require("fs"));
     import_path2 = __toESM(require("path"));
+    import_url = require("url");
     dynamicImport = new Function("specifier", "return import(specifier)");
     PALETTES = {
       executive: {

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 import type PDFDocument from 'pdfkit';
 import type { CvPdfTemplate, PublicCvPayload } from '../database/cmsTypes';
 
@@ -296,7 +297,12 @@ export async function generateCvPdfBuffer(data: PublicCvPayload): Promise<Buffer
   const palette = PALETTES[data.cv.pdfTemplate] || PALETTES.executive;
   const photoBuffer = await loadPhotoBuffer(data.cv.photoUrl || data.profile.profile_image_url);
 
-  const { default: PdfDocCtor } = await dynamicImport<{ default: typeof PDFDocument }>('pdfkit');
+  const pdfkitEsmUrl = pathToFileURL(
+    path.join(path.dirname(require.resolve('pdfkit')), 'pdfkit.node.mjs')
+  ).href;
+  const { default: PdfDocCtor } = await dynamicImport<{ default: typeof PDFDocument }>(
+    pdfkitEsmUrl
+  );
   const doc = new PdfDocCtor({
     size: 'A4',
     margin: 0,
