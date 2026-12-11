@@ -274,8 +274,11 @@
           filter: brightness(0.92);
         }
         .g-item:hover img {
-          transform: scale(1.07);
-          filter: brightness(0.6);
+          transform: scale(1.08) rotate(2deg);
+          filter: brightness(0.65);
+        }
+        .g-item:nth-child(even):hover img {
+          transform: scale(1.08) rotate(-2deg);
         }
         .g-overlay {
           position: absolute; inset: 0;
