@@ -1,7 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import PDFDocument from 'pdfkit';
+import type PDFDocument from 'pdfkit';
 import type { CvPdfTemplate, PublicCvPayload } from '../database/cmsTypes';
+
+const dynamicImport = new Function('specifier', 'return import(specifier)') as <T>(
+  specifier: string
+) => Promise<T>;
 
 type DocInstance = InstanceType<typeof PDFDocument>;
 type IconKind = 'user' | 'pin' | 'phone' | 'globe' | 'mail' | 'gear' | 'edu' | 'work' | 'cert' | 'code' | 'lang' | 'refs';
@@ -292,7 +296,8 @@ export async function generateCvPdfBuffer(data: PublicCvPayload): Promise<Buffer
   const palette = PALETTES[data.cv.pdfTemplate] || PALETTES.executive;
   const photoBuffer = await loadPhotoBuffer(data.cv.photoUrl || data.profile.profile_image_url);
 
-  const doc = new PDFDocument({
+  const { default: PdfDocCtor } = await dynamicImport<{ default: typeof PDFDocument }>('pdfkit');
+  const doc = new PdfDocCtor({
     size: 'A4',
     margin: 0,
     bufferPages: true,

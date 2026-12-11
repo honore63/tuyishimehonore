@@ -2,7 +2,6 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import { authenticateAdminRequest } from '../database/auth';
 import { getCvData } from '../database/cmsRepository';
 import type { CvPdfTemplate } from '../database/cmsTypes';
-import { generateCvPdfBuffer } from './cvPdfGenerator';
 import { sendJson, setCorsHeaders } from './httpUtils';
 
 const VALID_TEMPLATES = new Set<CvPdfTemplate>(['executive', 'modern-emerald', 'academic-classic']);
@@ -76,6 +75,7 @@ export async function handlePublicCvPdf(req: IncomingMessage, res: ServerRespons
       payload.cv = { ...payload.cv, pdfTemplate: tplParam };
     }
 
+    const { generateCvPdfBuffer } = await import('./cvPdfGenerator');
     const pdfBuffer = await generateCvPdfBuffer(payload);
     const rawName = payload.cv.pdfFilename || 'Honore_Tuyishime_Professional_CV.pdf';
     const safeName = rawName.replace(/[^A-Za-z0-9._-]/g, '_');
