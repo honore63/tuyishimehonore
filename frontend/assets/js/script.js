@@ -13,7 +13,7 @@
       "nav-dev": "Skills",
       "nav-edu": "Education",
       "nav-proj": "Projects",
-      "nav-cv": "Achievements",
+      "nav-cv": "CV",
       "nav-min": "Publications",
       "nav-contact": "Contact",
       "acc-language": "Language / Langue",
