@@ -16,7 +16,7 @@ import {
 } from './adminHandlers';
 import { handleAiChat } from './aiHandler';
 import { handlePublicContact } from './contactHandler';
-import { handlePublicCv, handlePublicCvPdf } from './cvHandlers';
+import { handlePublicCv, handlePublicCvPdf, handlePublicCvWord } from './cvHandlers';
 
 type UserRole = 'teacher' | 'student' | 'collaborator' | null;
 
@@ -412,6 +412,7 @@ app.get(['/admin', '/admin/login'], (_req: Request, res: Response) => {
 app.all('/api/portfolio', (req: Request, res: Response) => handlePublicPortfolio(req, res));
 app.all('/api/cv', (req: Request, res: Response) => handlePublicCv(req, res));
 app.all('/api/cv/pdf', (req: Request, res: Response) => handlePublicCvPdf(req, res));
+app.all('/api/cv/word', (req: Request, res: Response) => handlePublicCvWord(req, res));
 app.all('/api/admin/auth', (req: Request, res: Response) => handleAdminAuth(req, res));
 app.all('/api/admin/cms', (req: Request, res: Response) => handleAdminCms(req, res));
 app.all('/api/admin/upload', (req: Request, res: Response) => handleAdminUpload(req, res));

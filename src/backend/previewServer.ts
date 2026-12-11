@@ -11,7 +11,7 @@ import {
   handleAdminUpload,
   handlePublicPortfolio
 } from './adminHandlers';
-import { handlePublicCv, handlePublicCvPdf } from './cvHandlers';
+import { handlePublicCv, handlePublicCvPdf, handlePublicCvWord } from './cvHandlers';
 
 const ROOT_DIR = process.cwd();
 const FRONTEND_DIR = path.join(ROOT_DIR, 'frontend');
@@ -117,6 +117,11 @@ const server = http.createServer(async (req: IncomingMessage, res: ServerRespons
 
   if (pathname === '/api/cv/pdf') {
     await handlePublicCvPdf(req, res);
+    return;
+  }
+
+  if (pathname === '/api/cv/word') {
+    await handlePublicCvWord(req, res);
     return;
   }
 

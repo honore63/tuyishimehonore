@@ -2770,48 +2770,58 @@ CONTENT: ${d.text.slice(0, 3500)}`).join("\n\n") : "";
       return null;
     }
   }
-  async function fetchCvPdfBlobUrl(template, inline, fullMode = false) {
+  async function fetchCvDocumentBlobUrl(format, template, inline, fullMode = false) {
     const base = getApiBase2();
     const isDraft = window.location.search.includes("preview=draft");
     const params = new URLSearchParams();
     if (template) params.set("template", template);
     if (isDraft) params.set("preview", "draft");
-    if (inline) params.set("inline", "1");
+    if (inline && format === "pdf") params.set("inline", "1");
     if (fullMode) params.set("mode", "full");
     params.set("ts", String(Date.now()));
-    const res = await fetch(`${base}/api/cv/pdf?${params.toString()}`, {
+    const endpoint = format === "word" ? "/api/cv/word" : "/api/cv/pdf";
+    const ext = format === "word" ? "docx" : "pdf";
+    const res = await fetch(`${base}${endpoint}?${params.toString()}`, {
       cache: "no-store",
       credentials: isDraft ? "include" : "same-origin"
     });
-    if (!res.ok) throw new Error("Failed to generate PDF document.");
+    if (!res.ok) throw new Error(`Failed to generate ${format === "word" ? "Word" : "PDF"} document.`);
     const disp = res.headers.get("content-disposition") || "";
     const nameMatch = disp.match(/filename="([^"]+)"/);
     const blob = await res.blob();
     return {
       blobUrl: URL.createObjectURL(blob),
-      filename: nameMatch?.[1] || "Honore_Tuyishime_Professional_CV.pdf"
+      filename: nameMatch?.[1] || `Honore_Tuyishime_Professional_CV.${ext}`
     };
   }
-  async function triggerPdfDownload(template, fallbackFilename, btn, fullMode = false) {
+  function fetchCvPdfBlobUrl(template, inline, fullMode = false) {
+    return fetchCvDocumentBlobUrl("pdf", template, inline, fullMode);
+  }
+  async function triggerCvDownload(format, template, fallbackFilename, btn, fullMode = false) {
     const original = btn.innerHTML;
+    const ext = format === "word" ? "docx" : "pdf";
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating A4 PDF...';
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating ${format === "word" ? "Word (.docx)" : "A4 PDF"}...`;
     try {
-      const { blobUrl, filename } = await fetchCvPdfBlobUrl(template, false, fullMode);
+      const { blobUrl, filename } = await fetchCvDocumentBlobUrl(format, template, false, fullMode);
       const a = document.createElement("a");
       a.href = blobUrl;
-      a.download = filename || fallbackFilename || "Honore_Tuyishime_Professional_CV.pdf";
+      const safeFallback = (fallbackFilename || "Honore_Tuyishime_Professional_CV").replace(/\.(pdf|docx)$/i, "");
+      a.download = filename || `${safeFallback}.${ext}`;
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(blobUrl), 5e3);
     } catch (err) {
-      console.error("PDF Download Error:", err);
+      console.error(`${format.toUpperCase()} Download Error:`, err);
     } finally {
       btn.disabled = false;
       btn.innerHTML = original;
     }
+  }
+  function triggerPdfDownload(template, fallbackFilename, btn, fullMode = false) {
+    return triggerCvDownload("pdf", template, fallbackFilename, btn, fullMode);
   }
   var activePreviewBlobUrl = "";
   function closePdfPreviewModal() {
@@ -3295,6 +3305,9 @@ CONTENT: ${d.text.slice(0, 3500)}`).join("\n\n") : "";
         <button id="cv-download-pdf-btn" type="button" class="btn">
           <i class="fa-solid fa-file-pdf"></i> Download PDF
         </button>
+        <button id="cv-download-word-btn" type="button" class="btn btn-outline">
+          <i class="fa-solid fa-file-word"></i> Download Word
+        </button>
       </div>
     </div>
     <div class="cv-sections-stack">
@@ -3333,6 +3346,7 @@ CONTENT: ${d.text.slice(0, 3500)}`).join("\n\n") : "";
     });
     const previewBtn = document.getElementById("cv-preview-pdf-btn");
     const dlBtn = document.getElementById("cv-download-pdf-btn");
+    const dlWordBtn = document.getElementById("cv-download-word-btn");
     const tplSel = document.getElementById("cv-template-select");
     const modeSel = document.getElementById("cv-mode-select");
     previewBtn?.addEventListener("click", () => {
@@ -3340,6 +3354,9 @@ CONTENT: ${d.text.slice(0, 3500)}`).join("\n\n") : "";
     });
     dlBtn?.addEventListener("click", () => {
       void triggerPdfDownload(tplSel?.value || cv.pdfTemplate, cv.pdfFilename, dlBtn, modeSel?.value === "full");
+    });
+    dlWordBtn?.addEventListener("click", () => {
+      void triggerCvDownload("word", tplSel?.value || cv.pdfTemplate, cv.pdfFilename, dlWordBtn, modeSel?.value === "full");
     });
     const wheelCountEl = document.getElementById("cv-wheel-count");
     const wheelLabelEl = document.getElementById("cv-wheel-label");

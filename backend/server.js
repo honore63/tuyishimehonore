@@ -757,6 +757,380 @@ var init_cvPdfGenerator = __esm({
   }
 });
 
+// src/backend/cvWordGenerator.ts
+var cvWordGenerator_exports = {};
+__export(cvWordGenerator_exports, {
+  generateCvDocxBuffer: () => generateCvDocxBuffer
+});
+function stripMarkup2(raw) {
+  return String(raw || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|li|div|h\d)>/gi, "\n").replace(/<li[^>]*>/gi, "\u2022 ").replace(/<[^>]+>/g, "").replace(/!\[([^\]]*)\]\([^)]+\)/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+}
+function sectionHeading(title, palette) {
+  return new import_docx.Paragraph({
+    heading: import_docx.HeadingLevel.HEADING_2,
+    spacing: { before: 240, after: 100 },
+    border: {
+      bottom: {
+        color: palette.accentHex,
+        space: 4,
+        style: import_docx.BorderStyle.SINGLE,
+        size: 8
+      }
+    },
+    children: [
+      new import_docx.TextRun({
+        text: title.toUpperCase(),
+        font: "Poppins",
+        bold: true,
+        size: 22,
+        color: palette.headingHex
+      })
+    ]
+  });
+}
+function bodyParagraph(text, palette, options) {
+  return new import_docx.Paragraph({
+    spacing: { after: options?.after ?? 80 },
+    ...options?.bullet ? { bullet: { level: 0 } } : {},
+    children: [
+      new import_docx.TextRun({
+        text,
+        font: "Poppins",
+        bold: options?.bold ?? false,
+        italics: options?.italic ?? false,
+        size: options?.size ?? 20,
+        color: options?.color ?? palette.bodyHex
+      })
+    ]
+  });
+}
+async function generateCvDocxBuffer(data) {
+  const palette = PALETTES2[data.cv.pdfTemplate] || PALETTES2.executive;
+  const { cv, profile } = data;
+  const children = [];
+  const fullName = (cv.cvTitle || profile.full_name || "TUYISHIME HONORE").trim();
+  children.push(
+    new import_docx.Paragraph({
+      alignment: import_docx.AlignmentType.LEFT,
+      spacing: { after: 60 },
+      children: [
+        new import_docx.TextRun({
+          text: fullName,
+          font: "Poppins",
+          bold: true,
+          size: 38,
+          color: palette.headingHex
+        })
+      ]
+    })
+  );
+  if (cv.headline) {
+    children.push(
+      bodyParagraph(cv.headline, palette, {
+        bold: true,
+        size: 21,
+        color: palette.accentHex,
+        after: 60
+      })
+    );
+  }
+  if (cv.statement) {
+    children.push(
+      bodyParagraph(cv.statement, palette, {
+        italic: true,
+        size: 19,
+        color: palette.mutedHex,
+        after: 80
+      })
+    );
+  }
+  const contactParts = [
+    cv.personalInfo.phone || profile.phone,
+    cv.personalInfo.email || profile.email,
+    cv.personalInfo.residence || profile.location,
+    profile.github_url,
+    profile.linkedin_url
+  ].filter(Boolean);
+  if (contactParts.length > 0) {
+    children.push(
+      new import_docx.Paragraph({
+        spacing: { after: 180 },
+        border: {
+          bottom: {
+            color: "CBD5E1",
+            space: 6,
+            style: import_docx.BorderStyle.SINGLE,
+            size: 6
+          }
+        },
+        children: [
+          new import_docx.TextRun({
+            text: contactParts.join("  |  "),
+            font: "Poppins",
+            size: 18,
+            color: palette.mutedHex
+          })
+        ]
+      })
+    );
+  }
+  const visibleSections = (cv.sections || []).filter((s) => s.visible);
+  for (const sec of visibleSections) {
+    if (sec.id === "profile") continue;
+    if (sec.id === "personal") {
+      const p = cv.personalInfo;
+      const rows = [
+        ["Full Name", p.fullName],
+        ["Date of Birth", p.dateOfBirth],
+        ["Gender", p.gender],
+        ["Nationality", p.nationality],
+        ["Marital Status", p.maritalStatus],
+        ["Residence", p.residence],
+        ["Phone", p.phone],
+        ["Email", p.email]
+      ].filter(([, val]) => Boolean(val && val.trim()));
+      if (rows.length > 0) {
+        children.push(sectionHeading(sec.label || "Personal Information", palette));
+        for (const [label, val] of rows) {
+          children.push(
+            new import_docx.Paragraph({
+              spacing: { after: 50 },
+              children: [
+                new import_docx.TextRun({ text: `${label}: `, font: "Poppins", bold: true, size: 19, color: palette.headingHex }),
+                new import_docx.TextRun({ text: val, font: "Poppins", size: 19, color: palette.bodyHex })
+              ]
+            })
+          );
+        }
+      }
+      continue;
+    }
+    if (sec.id === "summary") {
+      const text = stripMarkup2(cv.summaryHtml);
+      if (text) {
+        children.push(sectionHeading(sec.label || "Professional Summary", palette));
+        for (const para of text.split(/\n{2,}/)) {
+          if (para.trim()) children.push(bodyParagraph(para.trim(), palette));
+        }
+      }
+      continue;
+    }
+    if (sec.id === "experience" && data.experiences.length > 0) {
+      children.push(sectionHeading(sec.label || "Professional Experience", palette));
+      for (const exp of data.experiences) {
+        const period = `${exp.start_date} \u2013 ${exp.is_current ? "Present" : exp.end_date}`;
+        children.push(
+          new import_docx.Paragraph({
+            spacing: { before: 100, after: 30 },
+            children: [
+              new import_docx.TextRun({ text: exp.job_title, font: "Poppins", bold: true, size: 21, color: palette.headingHex }),
+              new import_docx.TextRun({ text: `  \u2022  ${exp.organization}`, font: "Poppins", bold: true, size: 20, color: palette.accentHex })
+            ]
+          })
+        );
+        children.push(
+          bodyParagraph([period, exp.location].filter(Boolean).join("  |  "), palette, {
+            italic: true,
+            size: 18,
+            color: palette.mutedHex,
+            after: 50
+          })
+        );
+        if (exp.summary) {
+          children.push(bodyParagraph(stripMarkup2(exp.summary), palette, { after: 50 }));
+        }
+        for (const resp of exp.responsibilities || []) {
+          if (resp.trim()) children.push(bodyParagraph(stripMarkup2(resp), palette, { bullet: true, size: 19, after: 40 }));
+        }
+        for (const ach of exp.achievements || []) {
+          if (ach.trim()) children.push(bodyParagraph(`Achievement: ${stripMarkup2(ach)}`, palette, { bullet: true, size: 19, after: 40 }));
+        }
+      }
+      continue;
+    }
+    if (sec.id === "education" && data.education.length > 0) {
+      children.push(sectionHeading(sec.label || "Education", palette));
+      for (const edu of data.education) {
+        children.push(
+          new import_docx.Paragraph({
+            spacing: { before: 80, after: 30 },
+            children: [
+              new import_docx.TextRun({ text: edu.degree_title, font: "Poppins", bold: true, size: 20, color: palette.headingHex }),
+              new import_docx.TextRun({ text: `  \u2022  ${edu.institution}`, font: "Poppins", bold: true, size: 19, color: palette.accentHex })
+            ]
+          })
+        );
+        children.push(
+          bodyParagraph([edu.period, edu.status].filter(Boolean).join("  |  "), palette, {
+            italic: true,
+            size: 18,
+            color: palette.mutedHex,
+            after: 40
+          })
+        );
+        if (edu.description) {
+          children.push(bodyParagraph(stripMarkup2(edu.description), palette, { size: 19, after: 50 }));
+        }
+      }
+      continue;
+    }
+    if (sec.id === "skills" && data.skills.length > 0) {
+      children.push(sectionHeading(sec.label || "Technical Skills", palette));
+      const grouped = /* @__PURE__ */ new Map();
+      for (const sk of data.skills) {
+        const list = grouped.get(sk.category) || [];
+        list.push(cv.showSkillLevels && sk.proficiency > 0 ? `${sk.name} (${sk.proficiency}%)` : sk.name);
+        grouped.set(sk.category, list);
+      }
+      for (const [cat, items] of grouped.entries()) {
+        children.push(
+          new import_docx.Paragraph({
+            spacing: { after: 60 },
+            children: [
+              new import_docx.TextRun({ text: `${cat}: `, font: "Poppins", bold: true, size: 19, color: palette.headingHex }),
+              new import_docx.TextRun({ text: items.join(", "), font: "Poppins", size: 19, color: palette.bodyHex })
+            ]
+          })
+        );
+      }
+      continue;
+    }
+    if (sec.id === "certifications" && data.certificates.length > 0) {
+      children.push(sectionHeading(sec.label || "Certifications", palette));
+      for (const cert of data.certificates) {
+        const meta = [cert.issuer, cert.issue_period].filter(Boolean).join(" \u2022 ");
+        children.push(
+          bodyParagraph(meta ? `${cert.title} (${meta})` : cert.title, palette, {
+            bullet: true,
+            size: 19,
+            after: 40
+          })
+        );
+      }
+      continue;
+    }
+    if (sec.id === "languages" && data.languages.length > 0) {
+      children.push(sectionHeading(sec.label || "Languages", palette));
+      for (const lang of data.languages) {
+        children.push(
+          bodyParagraph(
+            `${lang.language} \u2014 Speaking: ${lang.speaking}, Listening: ${lang.listening}, Reading: ${lang.reading}, Writing: ${lang.writing}`,
+            palette,
+            { bullet: true, size: 19, after: 40 }
+          )
+        );
+      }
+      continue;
+    }
+    if (sec.id === "hobbies" && cv.hobbies.length > 0) {
+      children.push(sectionHeading(sec.label || "Hobbies & Interests", palette));
+      children.push(bodyParagraph(cv.hobbies.join("  \u2022  "), palette, { size: 19 }));
+      continue;
+    }
+    if (sec.id === "projects" && data.projects.length > 0) {
+      children.push(sectionHeading(sec.label || "Selected Projects", palette));
+      for (const proj of data.projects) {
+        children.push(
+          new import_docx.Paragraph({
+            spacing: { before: 70, after: 25 },
+            children: [
+              new import_docx.TextRun({ text: proj.title, font: "Poppins", bold: true, size: 20, color: palette.headingHex }),
+              ...proj.category ? [new import_docx.TextRun({ text: `  (${proj.category})`, font: "Poppins", size: 18, color: palette.accentHex })] : []
+            ]
+          })
+        );
+        if (proj.description) {
+          children.push(bodyParagraph(stripMarkup2(proj.description), palette, { size: 19, after: 35 }));
+        }
+        const meta = [
+          proj.technologies?.length ? `Tech: ${proj.technologies.join(", ")}` : "",
+          proj.live_url
+        ].filter(Boolean);
+        if (meta.length > 0) {
+          children.push(bodyParagraph(meta.join("  |  "), palette, { size: 18, color: palette.mutedHex, after: 50 }));
+        }
+      }
+      continue;
+    }
+    if (sec.id === "references" && cv.includeReferencesInPdf && data.references.length > 0) {
+      children.push(sectionHeading(sec.label || "References", palette));
+      for (const ref of data.references) {
+        const contact = [ref.phone, ref.email].filter(Boolean).join(" \u2022 ");
+        children.push(
+          bodyParagraph(
+            `${ref.name} \u2014 ${ref.position}, ${ref.organization}${contact ? ` (${contact})` : ""}`,
+            palette,
+            { bullet: true, size: 19, after: 40 }
+          )
+        );
+      }
+    }
+  }
+  if (cv.declarationText) {
+    children.push(sectionHeading("Declaration", palette));
+    children.push(bodyParagraph(cv.declarationText, palette, { italic: true, size: 19 }));
+  }
+  const doc = new import_docx.Document({
+    creator: profile.full_name || "Honore Tuyishime",
+    title: `${fullName} \u2014 Curriculum Vitae`,
+    description: cv.headline || "Professional Curriculum Vitae",
+    styles: {
+      default: {
+        document: {
+          run: {
+            font: "Poppins",
+            size: 20,
+            color: palette.bodyHex
+          }
+        }
+      }
+    },
+    sections: [
+      {
+        properties: {
+          page: {
+            margin: {
+              top: 720,
+              right: 820,
+              bottom: 720,
+              left: 820
+            }
+          }
+        },
+        children
+      }
+    ]
+  });
+  return import_docx.Packer.toBuffer(doc);
+}
+var import_docx, PALETTES2;
+var init_cvWordGenerator = __esm({
+  "src/backend/cvWordGenerator.ts"() {
+    "use strict";
+    import_docx = require("docx");
+    PALETTES2 = {
+      executive: {
+        headingHex: "04152D",
+        accentHex: "B45309",
+        bodyHex: "1E293B",
+        mutedHex: "64748B"
+      },
+      "modern-emerald": {
+        headingHex: "064E3B",
+        accentHex: "059669",
+        bodyHex: "1E293B",
+        mutedHex: "64748B"
+      },
+      "academic-classic": {
+        headingHex: "1E1B4B",
+        accentHex: "4F46E5",
+        bodyHex: "1E293B",
+        mutedHex: "64748B"
+      }
+    };
+  }
+});
+
 // src/backend/server.ts
 var import_config = require("dotenv/config");
 var import_cors = __toESM(require("cors"));
@@ -4667,46 +5041,51 @@ async function handlePublicCv(req, res) {
     sendJson(res, 500, { error: "Failed to load CV data." });
   }
 }
-async function handlePublicCvPdf(req, res) {
+async function loadCvDocumentRequest(req, res, defaultPath) {
   setCorsHeaders(req, res);
   if (req.method === "OPTIONS") {
     res.statusCode = 204;
     res.end();
-    return;
+    return null;
   }
   if (req.method !== "GET") {
     sendJson(res, 405, { error: "Method not allowed" });
-    return;
+    return null;
   }
+  const reqUrl = new URL(req.url || defaultPath, "http://localhost");
+  const wantsDraft = reqUrl.searchParams.get("preview") === "draft";
+  const inline = reqUrl.searchParams.get("inline") === "1";
+  const fullMode = reqUrl.searchParams.get("mode") === "full";
+  const tplParam = reqUrl.searchParams.get("template");
+  let useDraft = false;
+  if (wantsDraft) {
+    const admin = await authenticateAdminRequest(req);
+    useDraft = Boolean(admin);
+  }
+  const payload = await getCvData({ useDraft, forPdf: true, fullMode });
+  if (!payload.cv.isPublished && !useDraft) {
+    sendJson(res, 404, { error: "CV is currently unpublished." });
+    return null;
+  }
+  if (tplParam && VALID_TEMPLATES.has(tplParam)) {
+    payload.cv = { ...payload.cv, pdfTemplate: tplParam };
+  }
+  const rawName = payload.cv.pdfFilename || "Honore_Tuyishime_Professional_CV.pdf";
+  const safeName = rawName.replace(/[^A-Za-z0-9._-]/g, "_").replace(/\.(pdf|docx)$/i, "");
+  return { payload, inline, baseFilename: safeName };
+}
+async function handlePublicCvPdf(req, res) {
   try {
-    const reqUrl = new URL(req.url || "/api/cv/pdf", "http://localhost");
-    const wantsDraft = reqUrl.searchParams.get("preview") === "draft";
-    const inline = reqUrl.searchParams.get("inline") === "1";
-    const fullMode = reqUrl.searchParams.get("mode") === "full";
-    const tplParam = reqUrl.searchParams.get("template");
-    let useDraft = false;
-    if (wantsDraft) {
-      const admin = await authenticateAdminRequest(req);
-      useDraft = Boolean(admin);
-    }
-    const payload = await getCvData({ useDraft, forPdf: true, fullMode });
-    if (!payload.cv.isPublished && !useDraft) {
-      sendJson(res, 404, { error: "CV is currently unpublished." });
-      return;
-    }
-    if (tplParam && VALID_TEMPLATES.has(tplParam)) {
-      payload.cv = { ...payload.cv, pdfTemplate: tplParam };
-    }
+    const ctx = await loadCvDocumentRequest(req, res, "/api/cv/pdf");
+    if (!ctx) return;
     const { generateCvPdfBuffer: generateCvPdfBuffer2 } = await Promise.resolve().then(() => (init_cvPdfGenerator(), cvPdfGenerator_exports));
-    const pdfBuffer = await generateCvPdfBuffer2(payload);
-    const rawName = payload.cv.pdfFilename || "Honore_Tuyishime_Professional_CV.pdf";
-    const safeName = rawName.replace(/[^A-Za-z0-9._-]/g, "_");
-    const filename = safeName.toLowerCase().endsWith(".pdf") ? safeName : `${safeName}.pdf`;
+    const pdfBuffer = await generateCvPdfBuffer2(ctx.payload);
+    const filename = `${ctx.baseFilename}.pdf`;
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(
       "Content-Disposition",
-      `${inline ? "inline" : "attachment"}; filename="${filename}"`
+      `${ctx.inline ? "inline" : "attachment"}; filename="${filename}"`
     );
     res.setHeader("Content-Length", String(pdfBuffer.length));
     res.setHeader("Cache-Control", "no-store");
@@ -4714,6 +5093,27 @@ async function handlePublicCvPdf(req, res) {
   } catch (err) {
     console.error("CV PDF generation error:", err);
     sendJson(res, 500, { error: "Failed to generate PDF document." });
+  }
+}
+async function handlePublicCvWord(req, res) {
+  try {
+    const ctx = await loadCvDocumentRequest(req, res, "/api/cv/word");
+    if (!ctx) return;
+    const { generateCvDocxBuffer: generateCvDocxBuffer2 } = await Promise.resolve().then(() => (init_cvWordGenerator(), cvWordGenerator_exports));
+    const docxBuffer = await generateCvDocxBuffer2(ctx.payload);
+    const filename = `${ctx.baseFilename}.docx`;
+    res.statusCode = 200;
+    res.setHeader(
+      "Content-Type",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    );
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    res.setHeader("Content-Length", String(docxBuffer.length));
+    res.setHeader("Cache-Control", "no-store");
+    res.end(docxBuffer);
+  } catch (err) {
+    console.error("CV Word generation error:", err);
+    sendJson(res, 500, { error: "Failed to generate Word document." });
   }
 }
 
@@ -5021,6 +5421,7 @@ app.get(["/admin", "/admin/login"], (_req, res) => {
 app.all("/api/portfolio", (req, res) => handlePublicPortfolio(req, res));
 app.all("/api/cv", (req, res) => handlePublicCv(req, res));
 app.all("/api/cv/pdf", (req, res) => handlePublicCvPdf(req, res));
+app.all("/api/cv/word", (req, res) => handlePublicCvWord(req, res));
 app.all("/api/admin/auth", (req, res) => handleAdminAuth(req, res));
 app.all("/api/admin/cms", (req, res) => handleAdminCms(req, res));
 app.all("/api/admin/upload", (req, res) => handleAdminUpload(req, res));
