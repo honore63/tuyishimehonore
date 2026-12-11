@@ -9,6 +9,7 @@
     en: {
       "nav-home": "Home",
       "nav-about": "About Me",
+      "nav-gallery": "Gallery",
       "nav-roles": "Experience",
       "nav-dev": "Skills",
       "nav-edu": "Education",
@@ -102,6 +103,7 @@
     fr: {
       "nav-home": "Accueil",
       "nav-about": "\xC0 Propos",
+      "nav-gallery": "Galerie",
       "nav-roles": "R\xF4les",
       "nav-dev": "D\xE9veloppement",
       "nav-edu": "\xC9ducation",

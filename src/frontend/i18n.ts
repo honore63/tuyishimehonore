@@ -4,6 +4,7 @@ export const HONORE_TRANSLATIONS: TranslationMap = {
   en: {
     'nav-home': 'Home',
     'nav-about': 'About Me',
+    'nav-gallery': 'Gallery',
     'nav-roles': 'Experience',
     'nav-dev': 'Skills',
     'nav-edu': 'Education',
@@ -97,6 +98,7 @@ export const HONORE_TRANSLATIONS: TranslationMap = {
   fr: {
     'nav-home': 'Accueil',
     'nav-about': 'À Propos',
+    'nav-gallery': 'Galerie',
     'nav-roles': 'Rôles',
     'nav-dev': 'Développement',
     'nav-edu': 'Éducation',
