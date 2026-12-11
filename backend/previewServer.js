@@ -1246,7 +1246,7 @@ var seedPromise = null;
 var DEFAULT_APPEARANCE = {
   primaryColor: "#064e3b",
   accentColor: "#10b981",
-  fontFamily: "Inter",
+  fontFamily: "Poppins",
   glassBlurPx: 16,
   animationsEnabled: true,
   showImpactStrip: true,

@@ -2107,6 +2107,7 @@ function renderAppearanceTab(ws: HTMLElement): void {
         <div class="field"><label>Accent Highlight Color</label><input id="ap-accent" type="color" value="${esc(activeTheme.accentColor)}" /></div>
         <div class="field"><label>Font Family</label>
           <select id="ap-font">
+            <option value="Poppins" ${activeTheme.fontFamily.includes('Poppins') ? 'selected' : ''}>Poppins (Default)</option>
             <option value="'Inter', system-ui, sans-serif" ${activeTheme.fontFamily.includes('Inter') ? 'selected' : ''}>Inter</option>
             <option value="'Outfit', 'Inter', sans-serif" ${activeTheme.fontFamily.includes('Outfit') ? 'selected' : ''}>Outfit</option>
             <option value="system-ui, sans-serif" ${activeTheme.fontFamily.startsWith('system-ui') ? 'selected' : ''}>System UI</option>

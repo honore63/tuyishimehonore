@@ -13,7 +13,7 @@ let seedPromise: Promise<void> | null = null;
 export const DEFAULT_APPEARANCE: AppearanceSettings = {
   primaryColor: '#064e3b',
   accentColor: '#10b981',
-  fontFamily: 'Inter',
+  fontFamily: 'Poppins',
   glassBlurPx: 16,
   animationsEnabled: true,
   showImpactStrip: true,

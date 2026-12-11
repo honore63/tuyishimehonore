@@ -29,8 +29,8 @@
   --max-width: 1240px;
   
   /* Typography */
-  --font: 'Aptos', 'Calibri', 'Arial', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Montserrat', 'Aptos', 'Arial', sans-serif;
+  --font: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Poppins', 'Montserrat', system-ui, sans-serif;
   --header-height: 68px;
 
   /* Shared Glassmorphism Design Tokens */
