@@ -53,12 +53,12 @@ function registerCvFonts(doc) {
     return fallback;
   };
   return {
-    headingBold: tryRegister("MontserratBold", "Montserrat-Bold.ttf", "Helvetica-Bold"),
-    headingSemiBold: tryRegister("MontserratSemiBold", "Montserrat-SemiBold.ttf", "Helvetica-Bold"),
-    headingRegular: tryRegister("MontserratRegular", "Montserrat-Regular.ttf", "Helvetica"),
-    bodyRegular: tryRegister("ArialRegular", "Arial-Regular.ttf", "Helvetica"),
-    bodyBold: tryRegister("ArialBold", "Arial-Bold.ttf", "Helvetica-Bold"),
-    bodyItalic: tryRegister("ArialItalic", "Arial-Italic.ttf", "Helvetica-Oblique")
+    headingBold: tryRegister("PoppinsBold", "Poppins-Bold.ttf", "Helvetica-Bold"),
+    headingSemiBold: tryRegister("PoppinsSemiBold", "Poppins-SemiBold.ttf", "Helvetica-Bold"),
+    headingRegular: tryRegister("PoppinsRegular", "Poppins-Regular.ttf", "Helvetica"),
+    bodyRegular: tryRegister("PoppinsRegular", "Poppins-Regular.ttf", "Helvetica"),
+    bodyBold: tryRegister("PoppinsBold", "Poppins-Bold.ttf", "Helvetica-Bold"),
+    bodyItalic: tryRegister("PoppinsItalic", "Poppins-Italic.ttf", "Helvetica-Oblique")
   };
 }
 function stripMarkup(raw) {

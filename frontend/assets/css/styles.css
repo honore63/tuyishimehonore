@@ -135,13 +135,13 @@ body.no-animations *::after {
 .cv-summary-prose,
 .cv-tl-summary,
 .cv-exp-details ul {
-  font-family: 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.72;
 }
 
 #cv-sec-profile h1 {
-  font-family: 'Montserrat', 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.025em;
   line-height: 1.15;
@@ -160,7 +160,7 @@ body.no-animations *::after {
 .cv-status-pill,
 .cv-subnav-link,
 .cv-sticky-bar .btn {
-  font-family: 'Montserrat', 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -4884,13 +4884,13 @@ body.no-animations .reveal {
 .cv-summary-prose,
 .cv-tl-summary,
 .cv-exp-details ul {
-  font-family: 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   font-weight: 400;
   line-height: 1.72;
 }
 
 #cv-sec-profile h1 {
-  font-family: 'Montserrat', 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.025em;
   line-height: 1.15;
@@ -4909,7 +4909,7 @@ body.no-animations .reveal {
 .cv-status-pill,
 .cv-subnav-link,
 .cv-sticky-bar .btn {
-  font-family: 'Montserrat', 'Aptos', 'Calibri', 'Arial', sans-serif;
+  font-family: 'Poppins', 'Montserrat', system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
