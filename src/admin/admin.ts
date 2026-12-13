@@ -373,9 +373,9 @@ function triggerSingleUploadAndSet(
       const uploaded = await uploadMediaFile(file, { category });
       const input = document.getElementById(targetInputId) as HTMLInputElement | null;
       if (input) input.value = uploaded.file_url;
-      await refreshDashboard();
+      await refreshDashboard(true);
       if (onDone) onDone(uploaded.file_url);
-      showToast('File uploaded and saved to Media Library.');
+      showToast('File uploaded! Click Save to publish changes.');
     } catch (err) {
       showToast((err as Error).message, true);
     }
@@ -537,7 +537,7 @@ async function enterDashboard(): Promise<void> {
   await refreshDashboard();
 }
 
-async function refreshDashboard(): Promise<void> {
+async function refreshDashboard(skipRender = false): Promise<void> {
   const data = await apiGet<{
     stats: AdminStats;
     collections: AdminCollections;
@@ -555,7 +555,7 @@ async function refreshDashboard(): Promise<void> {
   state.smtpConfigured = Boolean(data.smtpConfigured);
   state.emailProvider = data.emailProvider || 'none';
   updateInboxBadge();
-  renderWorkspace();
+  if (!skipRender) renderWorkspace();
 }
 
 function setupShellListeners(): void {

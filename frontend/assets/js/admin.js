@@ -911,9 +911,9 @@
         const uploaded = await uploadMediaFile(file, { category });
         const input = document.getElementById(targetInputId);
         if (input) input.value = uploaded.file_url;
-        await refreshDashboard();
+        await refreshDashboard(true);
         if (onDone) onDone(uploaded.file_url);
-        showToast("File uploaded and saved to Media Library.");
+        showToast("File uploaded! Click Save to publish changes.");
       } catch (err) {
         showToast(err.message, true);
       }
@@ -1052,7 +1052,7 @@
     }
     await refreshDashboard();
   }
-  async function refreshDashboard() {
+  async function refreshDashboard(skipRender = false) {
     const data = await apiGet("/api/admin/cms");
     state.stats = data.stats;
     state.collections = data.collections;
@@ -1062,7 +1062,7 @@
     state.smtpConfigured = Boolean(data.smtpConfigured);
     state.emailProvider = data.emailProvider || "none";
     updateInboxBadge();
-    renderWorkspace();
+    if (!skipRender) renderWorkspace();
   }
   function setupShellListeners() {
     const loginForm = document.getElementById("login-form");
