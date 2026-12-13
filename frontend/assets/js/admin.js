@@ -1183,6 +1183,16 @@
     if (subEl) subEl.textContent = meta.sub;
     renderWorkspace();
   }
+  function focusEditForm(ws) {
+    const panel = ws.querySelector(".panel");
+    if (panel) {
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    const firstInput = ws.querySelector(".panel input, .panel textarea");
+    firstInput?.focus({ preventScroll: true });
+  }
   function renderWorkspace() {
     const ws = document.getElementById("admin-workspace");
     if (!ws || !state.collections || !state.stats) return;
@@ -1601,12 +1611,16 @@
         },
         "Experience saved!"
       );
-      if (ok) state.editId.experiences = null;
+      if (ok) {
+        state.editId.experiences = null;
+        renderWorkspace();
+      }
     });
     ws.querySelectorAll("[data-exp-edit]").forEach(
       (b) => b.addEventListener("click", () => {
         state.editId.experiences = Number(b.dataset.expEdit);
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-exp-toggle]").forEach(
@@ -1679,12 +1693,16 @@
         },
         "Education saved!"
       );
-      if (ok) state.editId.education = null;
+      if (ok) {
+        state.editId.education = null;
+        renderWorkspace();
+      }
     });
     ws.querySelectorAll("[data-edu-edit]").forEach(
       (b) => b.addEventListener("click", () => {
         state.editId.education = Number(b.dataset.eduEdit);
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-edu-toggle]").forEach(
@@ -1753,12 +1771,16 @@
         },
         "Skill saved!"
       );
-      if (ok) state.editId.skills = null;
+      if (ok) {
+        state.editId.skills = null;
+        renderWorkspace();
+      }
     });
     ws.querySelectorAll("[data-sk-edit]").forEach(
       (b) => b.addEventListener("click", () => {
         state.editId.skills = Number(b.dataset.skEdit);
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-sk-toggle]").forEach(
@@ -1937,6 +1959,7 @@
       if (ok) {
         state.editId.projects = null;
         state.projectScreenshotsDraft = [];
+        renderWorkspace();
       }
     });
     document.getElementById("pr-save")?.addEventListener("click", async () => {
@@ -1950,6 +1973,7 @@
       if (ok) {
         state.editId.projects = null;
         state.projectScreenshotsDraft = [];
+        renderWorkspace();
       }
     });
     document.getElementById("pr-cancel")?.addEventListener("click", () => {
@@ -1970,6 +1994,7 @@
         state.editId.projects = id;
         state.projectScreenshotsDraft = Array.isArray(item?.screenshots) ? [...item.screenshots] : [];
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-pr-toggle]").forEach(
@@ -2202,12 +2227,16 @@
         },
         "Certificate saved!"
       );
-      if (ok) state.editId.certificates = null;
+      if (ok) {
+        state.editId.certificates = null;
+        renderWorkspace();
+      }
     });
     ws.querySelectorAll("[data-cert-edit]").forEach(
       (b) => b.addEventListener("click", () => {
         state.editId.certificates = Number(b.dataset.certEdit);
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-cert-toggle]").forEach(
@@ -2291,12 +2320,16 @@
         },
         "Publication saved!"
       );
-      if (ok) state.editId.publications = null;
+      if (ok) {
+        state.editId.publications = null;
+        renderWorkspace();
+      }
     });
     ws.querySelectorAll("[data-pub-edit]").forEach(
       (b) => b.addEventListener("click", () => {
         state.editId.publications = Number(b.dataset.pubEdit);
         renderWorkspace();
+        focusEditForm(ws);
       })
     );
     ws.querySelectorAll("[data-pub-toggle]").forEach(
